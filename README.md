@@ -1,4 +1,5 @@
 <div align="center">
+  <a href="https://noor.luxcod.online"><img src="docs/brand/noor-logo.svg" width="180" alt="نور التلاوة | Noor Al-Tilawah"></a>
 
 # نور التلاوة | Noor Al-Tilawah
 
