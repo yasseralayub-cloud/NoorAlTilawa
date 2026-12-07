@@ -1,0 +1,232 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/theme/interface_style.dart';
+
+class HadithScreen extends StatelessWidget {
+  const HadithScreen({super.key});
+
+  static const _books = <_HadithBook>[
+    _HadithBook('صحيح البخاري', 'Sahih al-Bukhari'),
+    _HadithBook('صحيح مسلم', 'Sahih Muslim'),
+    _HadithBook('سنن أبي داود', 'Sunan Abi Dawud'),
+    _HadithBook('جامع الترمذي', 'Jami at-Tirmidhi'),
+    _HadithBook('سنن النسائي', 'Sunan an-Nasa’i'),
+    _HadithBook('سنن ابن ماجه', 'Sunan Ibn Majah'),
+    _HadithBook('موطأ مالك', 'Muwatta Malik'),
+    _HadithBook('مسند أحمد', 'Musnad Ahmad'),
+    _HadithBook('سنن الدارمي', 'Sunan al-Darimi'),
+    _HadithBook('رياض الصالحين', 'Riyad as-Salihin'),
+    _HadithBook('الشمائل المحمدية', 'Ash-Shama’il al-Muhammadiyya'),
+    _HadithBook('بلوغ المرام', 'Bulugh al-Maram'),
+    _HadithBook('الأدب المفرد', 'Al-Adab al-Mufrad'),
+    _HadithBook('مشكاة المصابيح', 'Mishkat al-Masabih'),
+    _HadithBook('الأربعون النووية', 'An-Nawawi’s Forty Hadith'),
+    _HadithBook('الأربعون القدسية', 'Forty Hadith Qudsi'),
+    _HadithBook('أربعون الشاه ولي الله', 'Shah Waliullah’s Forty Hadith'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final look = context.look;
+    final isArabic =
+        Localizations.localeOf(context).languageCode == 'ar';
+
+    return Scaffold(
+      backgroundColor: look.bg,
+      appBar: AppBar(
+        backgroundColor: look.bg,
+        foregroundColor: look.ink,
+        elevation: 0,
+        title: Text(
+          isArabic ? 'الأحاديث النبوية' : 'Prophetic Hadith',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+      ),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: look.surface,
+                borderRadius: BorderRadius.circular(look.radius),
+                border: Border.all(color: look.line),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.menu_book_rounded,
+                    color: look.gold,
+                    size: 34,
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isArabic
+                              ? 'مكتبة الحديث الشريف'
+                              : 'Hadith Library',
+                          style: TextStyle(
+                            color: look.ink,
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 7),
+                        Text(
+                          isArabic
+                              ? 'اختر الكتاب الذي تريد قراءته. ستتمكن من تنزيل كل كتاب على حدة والرجوع إليه دون اتصال بالإنترنت.'
+                              : 'Choose a book to read. Each book will be downloadable separately for offline reading.',
+                          style: TextStyle(
+                            color: look.sub,
+                            height: 1.6,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              isArabic ? 'كتب الحديث' : 'Hadith Collections',
+              style: TextStyle(
+                color: look.ink,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 10),
+            for (var i = 0; i < _books.length; i++)
+              _BookTile(
+                number: i + 1,
+                book: _books[i],
+                isArabic: isArabic,
+                look: look,
+              ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: look.surface,
+                borderRadius: BorderRadius.circular(look.radius),
+                border: Border.all(color: look.line),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.info_outline, color: look.sub),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      isArabic
+                          ? 'قائمة الكتب جاهزة. نعمل على تجهيز النصوص ومراجعة مصادرها وتراخيص إعادة استخدامها قبل إتاحة التنزيل والقراءة.'
+                          : 'The book list is ready. Texts and their sources and reuse permissions are being checked before downloads and reading are enabled.',
+                      style: TextStyle(
+                        color: look.sub,
+                        height: 1.6,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _HadithBook {
+  final String arabicTitle;
+  final String englishTitle;
+
+  const _HadithBook(this.arabicTitle, this.englishTitle);
+}
+
+class _BookTile extends StatelessWidget {
+  final int number;
+  final _HadithBook book;
+  final bool isArabic;
+  final dynamic look;
+
+  const _BookTile({
+    required this.number,
+    required this.book,
+    required this.isArabic,
+    required this.look,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
+      decoration: BoxDecoration(
+        color: look.surface,
+        borderRadius: BorderRadius.circular(look.radius),
+        border: Border.all(color: look.line),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 38,
+            height: 42,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: look.bg,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              '$number',
+              style: TextStyle(
+                color: look.accent,
+                fontWeight: FontWeight.bold,
+                fontSize: 15,
+              ),
+            ),
+          ),
+          const SizedBox(width: 13),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isArabic ? book.arabicTitle : book.englishTitle,
+                  style: TextStyle(
+                    color: look.ink,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  isArabic ? book.englishTitle : book.arabicTitle,
+                  textDirection:
+                      isArabic ? TextDirection.ltr : TextDirection.rtl,
+                  style: TextStyle(
+                    color: look.sub,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Icon(
+            Icons.lock_clock_outlined,
+            color: look.sub,
+            size: 20,
+          ),
+        ],
+      ),
+    );
+  }
+}

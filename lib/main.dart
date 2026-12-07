@@ -1,0 +1,416 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:app_links/app_links.dart';
+
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
+import 'package:flutter/services.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:just_audio_background/just_audio_background.dart';
+import 'package:just_audio_media_kit/just_audio_media_kit.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'app.dart';
+import 'features/settings/report/problem_report.dart';
+import 'core/crash/crash_reporting.dart';
+import 'core/db/content_database.dart';
+import 'core/db/user_database.dart';
+import 'core/downloads/background_downloads.dart';
+import 'core/flags/feature_flags.dart';
+import 'core/router/app_router.dart';
+import 'core/ui/desktop_window.dart';
+import 'core/settings/settings_controller.dart';
+import 'core/theme/theme_registry.dart';
+import 'features/audio/background_recitations.dart';
+import 'features/audio/car_browser.dart';
+import 'features/audio/car_channel.dart';
+import 'features/audio/recitation.dart';
+import 'features/audio/timing_updates.dart';
+import 'features/audio/word_timing_packs.dart';
+import 'features/khatma/khatma_providers.dart';
+import 'features/prayer/adhan_schedule_service.dart';
+import 'features/prayer/prayer_providers.dart';
+import 'features/khatma/domain/day.dart';
+import 'features/khatma/services/home_widget_sync.dart';
+import 'features/khatma/services/verse_of_day.dart';
+import 'features/khatma/services/reminder_scheduler.dart';
+import 'features/khatma/services/weekly_reminder.dart';
+import 'features/mushaf/data/background_packs.dart';
+import 'features/mushaf/mushaf_providers.dart';
+import 'features/mushaf/presentation/navigation.dart';
+import 'features/tasmee/data/background_model_download.dart';
+import 'l10n/app_localizations.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Per-frame timings, for profiling a build run with
+  // `--dart-define=PROF=true`. Off, and free, in every other build.
+  if (const bool.fromEnvironment('PROF')) {
+    SchedulerBinding.instance.addTimingsCallback((timings) {
+      for (final t in timings) {
+        // ignore: avoid_print
+        print(
+          'PROF ui=${t.buildDuration.inMicroseconds} '
+          'raster=${t.rasterDuration.inMicroseconds} '
+          'total=${t.totalSpan.inMicroseconds}',
+        );
+      }
+    });
+  }
+  switch (defaultTargetPlatform) {
+    case TargetPlatform.windows || TargetPlatform.linux:
+      // No system media session package for these: just_audio plays
+      // through libmpv (just_audio_media_kit).
+      JustAudioMediaKit.ensureInitialized(linux: true, windows: true);
+    default:
+      // Recitation keeps playing with the screen off, with lock-screen
+      // controls.
+      await JustAudioBackground.init(
+        androidNotificationChannelId: 'app.tibyan.recitation',
+        androidNotificationChannelName: 'التلاوة',
+        androidNotificationOngoing: true,
+        // A white silhouette, not the full-colour launcher icon (which
+        // Android draws as a blank blob in the status bar).
+        androidNotificationIcon: 'drawable/ic_stat_tibyan',
+        notificationColor: const Color(0xFF0F6660),
+      );
+  }
+
+  final registry = await ThemeRegistry.load(rootBundle);
+  final flags = await FeatureFlags.load(rootBundle);
+  final prefs = await SharedPreferences.getInstance();
+  // On the desktop: the window's size and place, as last left.
+  await DesktopWindow.init(prefs, title: 'Noor Al-Tilawa');
+  final content = await ContentDatabase.openBundled(rootBundle);
+  final packRoot = await getApplicationSupportDirectory();
+  final timing = TimingUpdates(Directory(p.join(packRoot.path, 'timing')));
+  final words = WordTimingPacks(
+    Directory(p.join(packRoot.path, 'word-timing')),
+  );
+
+  final container = ProviderContainer(
+    overrides: [
+      themeRegistryProvider.overrideWithValue(registry),
+      featureFlagsProvider.overrideWithValue(flags),
+      sharedPreferencesProvider.overrideWithValue(prefs),
+      contentDatabaseProvider.overrideWithValue(content),
+      userDatabaseProvider.overrideWithValue(UserDatabase.open()),
+      packRootProvider.overrideWithValue(packRoot),
+      timingOverridesProvider.overrideWithValue(timing),
+      wordTimingPacksProvider.overrideWithValue(words),
+      reminderSchedulerProvider.overrideWithValue(LocalReminderScheduler()),
+      homeWidgetSyncProvider.overrideWithValue(
+        defaultTargetPlatform == TargetPlatform.macOS
+            ? MacHomeWidgetSync()
+            : PluginHomeWidgetSync(),
+      ),
+    ],
+  );
+
+  // Crash reporting follows the user's choice, now and whenever it changes.
+  await CrashReporting.apply(
+    optIn: container.read(settingsProvider).crashReportsOptIn,
+  );
+  container.listen(
+    settingsProvider.select((s) => s.crashReportsOptIn),
+    (_, optIn) => CrashReporting.apply(optIn: optIn),
+  );
+
+  // Pack downloads run in the background; finish any that ended while the
+  // app was closed. Notifications speak the interface language.
+  final l = lookupAppLocalizations(
+    container.read(settingsProvider).locale ?? const Locale('ar'),
+  );
+  BackgroundPacks.texts = (
+    running: l.notifDownloading,
+    complete: l.notifComplete,
+    error: l.notifFailed,
+    paused: l.notifPaused,
+  );
+  BackgroundModelDownload.displayName = l.tasmeeModelTitle;
+  BackgroundRecitations.title = l.audioDownloads;
+  // Every kind of download registers before the start, so one that ended
+  // while the app was closed reaches its handler.
+  container
+    ..read(backgroundModelDownloadProvider)
+    ..read(backgroundRecitationsProvider);
+  unawaited(
+    container
+        .read(backgroundPacksProvider)
+        .start()
+        .then((_) => container.read(packInstallsProvider.notifier).changed()),
+  );
+
+  // Reports queued while offline go out on the next start.
+  unawaited(container.read(reportServiceProvider).flush());
+  runApp(
+    UncontrolledProviderScope(container: container, child: const TibyanApp()),
+  );
+
+  // Which audio host is faster for this reader, measured in the background.
+  unawaited(measureAudioHosts(container));
+  unawaited(_refreshTimings(container, timing));
+  unawaited(_tidyStorage(container));
+  _startCarBrowsing(container);
+  _startKhatma(container);
+  _startAdhan(container);
+}
+
+/// After the first frame: storage an older build used that this one no
+/// longer needs (the extracted copy of the bundled pages), and the word
+/// timings of reciters whose audio is already on the device, now that
+/// they are no longer inside the app (fetched quietly; offline, the next
+/// launch tries again).
+Future<void> _tidyStorage(ProviderContainer container) async {
+  await WidgetsBinding.instance.endOfFrame;
+  final words = container.read(wordTimingPacksProvider);
+  if (words == null) return;
+  final files = container.read(audioFilesProvider);
+  await words.ensureAll([
+    for (final r in words.specs.keys)
+      if (!words.has(r) && files.downloaded(r).isNotEmpty) r,
+  ]);
+}
+
+/// Corrected recitation timings: what content.db was built with, then
+/// any newer pack on our server (checked at most twice a day). Offline or
+/// failing, content.db's timings stay.
+Future<void> _refreshTimings(
+  ProviderContainer container,
+  TimingUpdates timing,
+) async {
+  try {
+    final repo = container.read(mushafRepositoryProvider);
+    timing
+      ..folders = {for (final r in await repo.reciters()) r.id: r.folderUrl}
+      ..bundled = await repo.timingVersions();
+    await timing.refresh();
+  } catch (_) {
+    // Nothing to do: the bundled timings are used.
+  }
+}
+
+/// Keeps the khatma's reminders (rolling) and the home screen widget up to
+/// date, and opens the page a reminder or the widget points to.
+void _startKhatma(ProviderContainer container) {
+  final service = container.read(khatmaServiceProvider);
+  final widget = container.read(homeWidgetSyncProvider);
+  // Queued widget buttons first (the day's portion marked read), then the
+  // reminders and the widget's own entries are rewritten.
+  Future<void> refresh() async {
+    try {
+      for (final a in await widget.takePending()) {
+        if (a == WidgetAction.portionDone) await service.markTodayRead();
+      }
+      await service.refresh();
+    } catch (_) {}
+    // The weekly report reminder, a few weeks ahead (off by default).
+    try {
+      await syncWeeklyReminder(
+        container.read(reminderSchedulerProvider),
+        container.read(settingsProvider),
+      );
+    } catch (_) {}
+    // «آية اليوم»: a month ahead, whether or not there is a khatma. After
+    // the first frame (it is ~30 lookups), and only when what the widgets
+    // hold runs short or is in another language.
+    try {
+      await WidgetsBinding.instance.endOfFrame;
+      final settings = container.read(settingsProvider);
+      final l = lookupAppLocalizations(settings.locale ?? const Locale('ar'));
+      final prefs = container.read(sharedPreferencesProvider);
+      final today = Day.today();
+      if (!verseOfDayStale(
+        prefs.getString(verseOfDayStampKey),
+        lang: l.localeName,
+        today: today,
+      )) {
+        return;
+      }
+      await widget.writeVerses(
+        await verseOfDayEntries(
+          ayahById: container.read(mushafRepositoryProvider).ayahById,
+          surahs: await container.read(surahsProvider.future),
+          l: l,
+          from: today,
+        ),
+      );
+      await prefs.setString(
+        verseOfDayStampKey,
+        verseOfDayStamp(l.localeName, today),
+      );
+    } catch (_) {}
+  }
+
+  unawaited(refresh());
+  AppLifecycleListener(onResume: refresh);
+
+  Future<void> open(Uri? uri) async {
+    if (uri == null) return;
+    if (uri.toString() == weeklyReportLink) {
+      await container.read(appRouterReadyProvider).future;
+      unawaited(container.read(appRouterProvider).push(weeklyReportLocation));
+      return;
+    }
+
+    
+    final action = widgetActionOf(uri);
+    final verse = verseOfLink(uri);
+    final khatmaLink = const {
+      'khatma',
+      'khatmah',
+      'khatmat',
+      'reader',
+      'hifz',
+    }.contains(uri.host);
+
+    final adhkarLink = uri.host == 'adhkar';
+
+    if (!khatmaLink &&
+        !adhkarLink &&
+        action == null &&
+        verse == null) {
+      return;
+    }
+
+    String? adhkarRoute;
+
+    if (adhkarLink) {
+      final segments = uri.pathSegments;
+
+      if (segments.length == 4 &&
+          segments[0] == 'category' &&
+          segments[2] == 'item') {
+        adhkarRoute =
+            '/adhkar/category/${Uri.encodeComponent(segments[1])}'
+            '/item/${Uri.encodeComponent(segments[3])}';
+      } else if (segments.length == 1 &&
+          segments[0] == 'favorites') {
+        adhkarRoute = '/adhkar/favorites';
+      } else {
+        adhkarRoute = '/adhkar/favorites';
+      }
+    }
+
+    final route = action?.route ??
+        (verse != null
+            ? await verseLinkLocation(container, verse.surah, verse.ayah)
+            : adhkarRoute ?? await service.routeFor(uri));
+
+    // After the splash screen (or the first-run setup) has handed over,
+    // so its own navigation does not replace the link's. A link of a
+    // running app goes at once: the signal is already given.
+    await container.read(appRouterReadyProvider).future;
+    container.read(appRouterProvider).go(route);
+  }
+
+  // A download's notification opens the Downloads screen, which only
+  // shows them: it never queues anything.
+  container.read(backgroundDownloadsProvider).onNotificationTap = () async {
+    await container.read(appRouterReadyProvider).future;
+    unawaited(container.read(appRouterProvider).push('/downloads'));
+  };
+
+  final reminders = container.read(reminderSchedulerProvider);
+  reminders.onTap = (payload) => open(Uri.tryParse(payload));
+  unawaited(
+    reminders
+        .launchPayload()
+        .then((p) => open(p == null ? null : Uri.tryParse(p)))
+        .catchError((_) {}),
+  );
+  unawaited(widget.launchUri().then(open).catchError((_) {}));
+  widget.taps.listen(open, onError: (_) {});
+
+  // Other `tibyan://` links (a verse link from a message or another app).
+  // The widgets' own links carry `homeWidget` and arrive above; on macOS
+  // every link comes through the app's channel (MacHomeWidgetSync).
+  if (defaultTargetPlatform != TargetPlatform.macOS) {
+    bool mine(Uri? u) =>
+        u != null && !u.queryParameters.containsKey('homeWidget');
+    final links = AppLinks();
+    unawaited(
+      links
+          .getInitialLink()
+          .then((u) => mine(u) ? open(u) : null)
+          .catchError((_) {}),
+    );
+    links.uriLinkStream.listen((u) {
+      if (mine(u)) open(u);
+    }, onError: (_) {});
+  }
+}
+
+/// Keeps prayer-time Adhan notifications scheduled while the app is used.
+void _startAdhan(ProviderContainer container) {
+  Future<void> refresh() async {
+    try {
+      final settings = container.read(settingsProvider);
+      final l = lookupAppLocalizations(
+        settings.locale ?? const Locale('ar'),
+      );
+      final service = AdhanScheduleService(
+        preferences: container.read(sharedPreferencesProvider),
+        prayerService: container.read(prayerServiceProvider),
+        reminderScheduler: container.read(reminderSchedulerProvider),
+      );
+      await service.refresh(l);
+    } catch (_) {
+      // Keep the app running if Adhan scheduling is unavailable.
+    }
+  }
+
+  unawaited(refresh());
+  AppLifecycleListener(onResume: refresh);
+
+  if (defaultTargetPlatform == TargetPlatform.android) {
+    const adhanChannel = MethodChannel('app.tibyan/adhan_schedule');
+    adhanChannel.setMethodCallHandler((call) async {
+      if (call.method == 'timeChanged') {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+        await refresh();
+      }
+    });
+  }
+}
+/// Android Auto and CarPlay: the reciters and surahs to choose from in the
+/// car, and آ«continueآ» from the reading position
+/// (lib/features/audio/car_browser.dart). Android Auto asks through the
+/// audio service; CarPlay through `app.tibyan/car` (car_channel.dart).
+void _startCarBrowsing(ProviderContainer container) {
+  final android = defaultTargetPlatform == TargetPlatform.android;
+  if (!android && defaultTargetPlatform != TargetPlatform.iOS) return;
+  final text = lookupAppLocalizations(
+    container.read(settingsProvider).locale ?? const Locale('ar'),
+  );
+  final browser = CarBrowser(
+    reciters: () => container.read(recitersProvider.future),
+    surahs: () => container.read(surahsProvider.future),
+    position: () async {
+      final p = await container.read(userDatabaseProvider).position();
+      return p == null ? null : (surah: p.surah, ayah: p.ayah);
+    },
+    start: ({int? reciter, required int surah, int? ayah}) async {
+      final c = container.read(recitationProvider.notifier);
+      if (reciter != null) await c.changeReciter(reciter);
+      await c.play(surah, from: ayah);
+    },
+    text: CarText(
+      continueReading: text.carContinue,
+      reciters: text.carReciters,
+      surah: (n, name) => '$n. ${text.surahWord(name)}',
+    ),
+  );
+  if (android) {
+    JustAudioBackground.browser = browser;
+  } else {
+    unawaited(CarChannel(browser).attach());
+  }
+}
+
+

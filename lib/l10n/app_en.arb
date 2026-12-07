@@ -1,0 +1,1839 @@
+{
+  "@@locale": "en",
+  "appTitle": "Noor Al-Tilawa",
+  "appTagline": "Tafsir, recitation and memorization of the Quran",
+  "homeComingTitle": "Under construction",
+  "homeComingBody": "This is the first build of Noor Al-Tilawah: it has the styles and settings only. The mushaf, tafsir and recitation arrive in the next phases, in sha Allah.",
+  "sectionMushaf": "Mushaf",
+  "sectionTafsir": "Tafsir",
+  "sectionListen": "Listen",
+  "sectionHadith": "Hadith",
+  "sectionHifz": "Memorize",
+  "sectionKhatma": "Khatma",
+  "sectionSearch": "Search",
+  "sectionPrayer": "Prayer Times",
+  "settingsTitle": "Settings",
+  "openSettings": "Open settings",
+  "appearanceTitle": "Mushaf look",
+  "modeLabel": "Mode",
+  "modeSystem": "Automatic",
+  "modeSystemHint": "Follows the device setting",
+  "modeLight": "Light",
+  "modeWhite": "Bright white",
+  "modeNight": "Night",
+  "modeBlack": "Black",
+  "uiFontLabel": "Interface font",
+  "uiFontPlex": "IBM Plex Sans Arabic",
+  "uiFontKfgqpcAn": "KFGQPC font (AN)",
+  "uiFontChanga": "Changa",
+  "languageLabel": "Language",
+  "languageSystem": "Device language",
+  "languageArabic": "ط§ظ„ط¹ط±ط¨ظٹط©",
+  "languageEnglish": "English",
+  "privacyTitle": "Privacy",
+  "crashReportsLabel": "Send crash reports",
+  "crashReportsHint": "Sends technical crash details only, with no personal data. Off until you agree.",
+  "aboutTitle": "About",
+  "aboutBody": "Noor Al-Tilawa is completely free for reading, reflecting on, reciting and memorizing the Quran. No ads or subscriptions.",
+  "versionLabel": "Version {version}",
+  "selected": "Selected",
+  "onbLanguageTitle": "ط§ط®طھط± ط§ظ„ظ„ط؛ط©\nChoose your language",
+  "onbStyleTitle": "Choose the look that is easy on your eyes",
+  "onbStyleHint": "You can change it anytime in Settings",
+  "continueLabel": "Continue",
+  "skipLabel": "Skip",
+  "onbEditionTitle": "Choose the mushaf edition",
+  "editionNew": "Madina Mushaf: new edition",
+  "editionNewDesc": "The 1441H print of the King Fahd Complex, with verse highlighting during recitation.",
+  "editionOld": "Madina Mushaf: classic edition",
+  "editionOldDesc": "The well-known 1405H print used by older apps, with word highlighting.",
+  "editionShamarly": "Shamarly (Egyptian edition)",
+  "editionShamarlyDesc": "The well-known Egyptian Shamarly print, 522 pages, with verse highlighting and word highlighting in many verses.",
+  "defaultTag": "Default",
+  "pagesDownloadNote": "This edition's pages download once (about {size} MB), then work offline. Until then you read the new Madina edition, which comes with the app.",
+  "downloadTitle": "Download mushaf pages",
+  "downloadStart": "Start download",
+  "downloadPause": "Pause",
+  "downloadResume": "Resume download",
+  "downloadRetry": "Try again",
+  "downloadVerifying": "Checking the filesâ€¦",
+  "downloadInstalling": "Preparing the pagesâ€¦",
+  "downloadDone": "Download complete",
+  "downloadFailed": "Download failed: {error}",
+  "downloadProgress": "{received} of {total} MB",
+  "downloadWifiHint": "The download continues where it stopped if the connection drops. Wi-Fi is recommended.",
+  "pagesCredit": "Madina Mushaf pages by the King Fahd Glorious Quran Printing Complex.",
+  "pagesCreditOld": "Old edition (1405H) pages by the King Fahd Glorious Quran Printing Complex, sourced from quran.com and downloaded from Noor Al-Tilawah's server.",
+  "pagesCreditShamarly": "Shamarly mushaf, calligraphy by Mohamed Saad Ibrahim (Haddad); pages from the Internet Archive (archive.org), downloaded from Noor Al-Tilawah's server.",
+  "editionLabel": "Mushaf edition",
+  "viewPage": "Page",
+  "viewModeLabel": "View",
+  "indexTitle": "Index",
+  "fawasilTitle": "Bookmarks",
+  "aboutMushafTitle": "About this mushaf",
+  "juzPage": "Juz {juz} آ· Page {page}",
+  "surahWord": "Surah {name}",
+  "verseSelected": "Verse {number} selected",
+  "tapVerseHint": "Tap a verse to select it",
+  "pageOf": "Page {page}",
+  "indexSearchHint": "Surah name, page number, or 2:255",
+  "tabSurahs": "Surahs",
+  "tabJuz": "Juz",
+  "tabPages": "Pages",
+  "meccan": "Meccan",
+  "medinan": "Medinan",
+  "ayahCount": "{n, plural, =1{{count} verse} other{{count} verses}}",
+  "juzLabel": "Juz {number}",
+  "juzStartsAt": "Starts at {surah} {ayah}",
+  "pageShort": "p. {page}",
+  "lastPosition": "Last reading position, saved automatically",
+  "yourFawasil": "Your bookmarks",
+  "fasilNew": "New bookmark",
+  "fasilName": "Bookmark name",
+  "fasilSaveHere": "Save the current place to a bookmark",
+  "fasilLastAt": "Last at: {surah} {ayah} آ· page {page}",
+  "fasilHint": "Each bookmark has a name and colour, and moves to where you last read with it.",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "saved": "Saved",
+  "noFawasil": "No bookmarks yet",
+  "readingTitle": "Reading",
+  "keepScreenOn": "Keep the screen on while reading",
+  "aboutMushafIntro": "Every text in Noor Al-Tilawah comes from a verified source and is never edited by us. These are the mushaf's sources:",
+  "licenseLabel": "License: {license}",
+  "versionShort": "Version: {version}",
+  "reviewNotesTitle": "Questions under review",
+  "reviewNotesBody": "{n, plural, =1{{count} place} other{{count} places}} where the two text sources differ (two juz boundaries and four spellings) are with a qualified reviewer. The app follows the Tanzil text until a decision is made.",
+  "mushafOpen": "Open the mushaf",
+  "loadingLabel": "Loadingâ€¦",
+  "hizbLabel": "Hizb {number}",
+  "@hizbLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "catchwordLabel": "First word of the next page: {word}",
+  "@catchwordLabel": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "catchwordImageLabel": "The first word of the next page",
+  "tabHizb": "Hizbs",
+  "goToPage": "Go to page",
+  "goToPageHint": "Page number, 1 to {max}",
+  "goLabel": "Go",
+  "hizbStartsAt": "Starts at {surah} {ayah}",
+  "@hizbStartsAt": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "String"
+      }
+    }
+  },
+  "selectionStart": "Start of selection",
+  "selectionEnd": "End of selection",
+  "servicesTitle": "Verse services",
+  "markReading": "Reading",
+  "markReview": "Review",
+  "markHifz": "Memorizing",
+  "markTadabbur": "Reflection",
+  "autoFasil": "Reading mark set at {surah} {ayah}",
+  "@autoFasil": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "String"
+      }
+    }
+  },
+  "markMoved": "{mark}: {surah} {ayah}",
+  "@markMoved": {
+    "placeholders": {
+      "mark": {
+        "type": "String"
+      },
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "String"
+      }
+    }
+  },
+  "verseRange": "{surah} {from}â€“{to}",
+  "@verseRange": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "versesCount": "{n, plural, =1{{count} verse} other{{count} verses}}",
+  "@versesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "twoVerses": "2 verses",
+  "markerStyleLabel": "Verse marker shape",
+  "markerTraditional": "Traditional marker",
+  "markerRosette": "Rosette",
+  "markerTheme": "Follows the theme",
+  "markerThemeHint": "â€œFollows the themeâ€‌ draws the theme's own marker; in Noor Al-Tilawah, its rosette.",
+  "themeLabel": "Theme",
+  "markerTintLabel": "Marker colour",
+  "markerTintNone": "No colour",
+  "reciteMode": "Recitation mode",
+  "autoScroll": "Auto-scroll",
+  "resume": "Resume",
+  "downloadsSectionMushaf": "Mushafs",
+  "downloadsSectionRecitations": "Recitations",
+  "downloadsSectionResources": "Resources",
+  "downloadsOnDevice": "On the device آ· {size} MB",
+  "@downloadsOnDevice": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsAvailable": "Available آ· {size} MB",
+  "@downloadsAvailable": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsReciterOnDevice": "On the device: {done} / {total} آ· {size} MB",
+  "@downloadsReciterOnDevice": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsAvailableShort": "Available",
+  "downloadsGoesOn": "The download goes on in the background",
+  "pause": "Pause",
+  "downloadsOpen": "Downloads Center",
+  "downloadsOpenHint": "Mushafs, recitations and resources: on the device, downloading and available",
+  "audioDownloadResume": "Resume",
+  "slower": "Slower",
+  "faster": "Faster",
+  "stopAutoScroll": "Stop scrolling",
+  "speedLabel": "Speed {speed}",
+  "@speedLabel": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "surahBannerTitle": "({number}) Surah {name} آ· {type}",
+  "@surahBannerTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "surahBannerInfo": "{count} verses آ· revealed {order}th آ· after {after}",
+  "@surahBannerInfo": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "order": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "surahBannerInfoFirst": "{count} verses آ· revealed {order}th",
+  "@surahBannerInfoFirst": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "quarterHizb": "Quarter of hizb {number}",
+  "@quarterHizb": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "halfHizb": "Half of hizb {number}",
+  "@halfHizb": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "threeQuartersHizb": "Three quarters of hizb {number}",
+  "@threeQuartersHizb": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "coverTitle": "The Noble Quran",
+  "coverSubtitle": "In the Uthmani script",
+  "riwayaHafs": "Hafs from Asim",
+  "openingInfo": "{type} آ· {count} verses آ· surah {number}",
+  "@openingInfo": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "revealedOrder": "Revealed {order}th",
+  "@revealedOrder": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "revealedAfter": "After {after}",
+  "@revealedAfter": {
+    "placeholders": {
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "multiSelect": "Select several verses",
+  "multiSelectHint": "Drag the handles, or turn the page and tap a verse to extend the selection to it",
+  "doneLabel": "Done",
+  "markRemoved": "Mark removed",
+  "tabMarks": "Reading marks",
+  "noMarks": "No marks yet. Tap a verse marker to mark it.",
+  "shareAsMushafPages": "The mushaf's own pages",
+  "shareAsMushafPagesHint": "Each picture is a page of your mushaf as you read it, instead of the verses set again",
+  "shareBrandColours": "Noor Al-Tilawah's original colours",
+  "shareBrandColoursHint": "Instead of the current interface and mushaf colours",
+  "highlightDivineNames": "Highlight the divine name",
+  "highlightDivineNamesHint": "Colour آ«Allahآ», آ«Rabbآ» and آ«Rabbanaآ» on the pages",
+  "tafsirTitle": "Tafsir and translation",
+  "tafsirSettings": "Tafsir settings",
+  "tafsirFontLabel": "Tafsir font",
+  "tafsirFontNaskh": "Uthman Taha Naskh",
+  "tafsirFontInterface": "Interface font",
+  "tafsirTextSize": "Text size",
+  "tafsirShown": "Texts shown",
+  "englishTafsirVisibilityLabel": "English tafsir",
+  "tafsirNoneShown": "All texts are hidden. Choose one in the tafsir settings.",
+  "tafsirFootnotes": "Footnotes",
+  "previousVerse": "Previous verse",
+  "nextVerse": "Next verse",
+  "sourceVersion": "Version {version}",
+  "@sourceVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceRetrieved": "Copy of {date}",
+  "@sourceRetrieved": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tafsirKashida": "Kashida justification (trial)",
+  "tafsirKashidaHint": "Justify tafsir lines by stretching letters instead of widening spaces. Quran words in brackets are never stretched, and copying gives the original text",
+  "copyText": "Copy text",
+  "copied": "Copied",
+  "listen": "Listen",
+  "reciterLabel": "Reciter",
+  "murattal": "Murattal",
+  "repeatLabel": "Times to repeat",
+  "repeatForever": "Until stopped",
+  "repeatTimes": "أ—{n}",
+  "@repeatTimes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "silenceLabel": "Silence between repeats (to recite after the reciter)",
+  "silenceNone": "None",
+  "seconds": "{n} s",
+  "@seconds": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatVerse": "Repeat this verse",
+  "playToEnd": "Play to the end",
+  "sleepLabel": "Sleep timer",
+  "sleepOff": "Off",
+  "minutes": "{n} min",
+  "@minutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepSurahEnd": "End of surah",
+  "followRecitation": "Turn pages with the recitation",
+  "sajdahTimer": "Sajdah timer",
+  "sajdahTimerHint": "At a verse of prostration the reciter pauses and a card with the supplications of prostration counts down, then the recitation goes on",
+  "sajdahTimerLength": "Timer length",
+  "sajdahCardLabel": "Prostration of recitation",
+  "sajdahTapToContinue": "Tap to continue",
+  "sajdahContinue": "Continue",
+  "sajdahSecondsLeft": "{seconds, plural, =1{{n} second left} other{{n} seconds left}}",
+  "@sajdahSecondsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "tapJumpLabel": "Tapping a verse while listening",
+  "tapJumpHint": "A tap on a verse on the page moves the reciter there",
+  "tapJumpVerseStart": "From the verse's start",
+  "tapJumpFromWord": "From the word tapped",
+  "tapJumpNoTiming": "This recitation can't jump to a verse",
+  "listenFromVerse": "Listen from this verse",
+  "audioDownloads": "Download recitations",
+  "downloadAll": "Download all",
+  "audioDownloaded": "On this device",
+  "noTiming": "This recitation has no verse timing for this surah: it plays whole, without highlighting or verse repeat",
+  "playerError": "The recitation could not play. Check the connection or download the surah.",
+  "playerSettings": "Listening settings",
+  "stopListening": "Stop listening",
+  "repeatProgress": "Repeat {done} of {total}",
+  "@repeatProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "audioCredit": "Recitations and verse timings: mp3quran.net",
+  "tafsirAudioListen": "Listen to the tafsir",
+  "tafsirAudioListenSurah": "Listen to the surah's tafsir",
+  "translationAudioAfterVerse": "Translation audio after each verse",
+  "translationAudioHint": "Each verse's translation is heard after it is recited, when verses play on without repeating",
+  "clipTranslationOf": "Translation of verse {ayah}",
+  "englishTafsirOffer": "Download the English tafsir: {title}",
+  "touchReading": "Touch reading",
+  "touchReadingOn": "Touch reading: tap the verse you are reading",
+  "editionOnDevice": "On this device",
+  "editionNotDownloaded": "Not downloaded آ· {size} MB",
+  "@editionNotDownloaded": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadAllEditions": "Downloads Center ({size} MB available)",
+  "@downloadAllEditions": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadInBackgroundNote": "You can leave the app: the download goes on in the background, and a notification tells you when it is done.",
+  "notifDownloading": "Downloading mushaf pages",
+  "notifComplete": "Mushaf download complete",
+  "notifFailed": "Mushaf download failed",
+  "notifPaused": "Download paused",
+  "readInMadinaWhileDownloading": "Read the new Madina edition until the download finishes",
+  "downloadingBanner": "Downloading {name}: {percent}%. Reading the new Madina edition meanwhile",
+  "@downloadingBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "versePauseLabel": "Pause between verses",
+  "versePauseAsRecorded": "As recorded",
+  "versePauseSecond": "1 second",
+  "versePauseHalf": "Half a second",
+  "versePauseHint": "Shortens the long silences between verses without touching the recitation itself",
+  "listenFromPage": "Listen from the top of the page",
+  "repeatHint": "With no stretch chosen, each verse repeats this many times before the next",
+  "homeTitle": "Home",
+  "searchHint": "Search the Quran, or type â€œ2:255â€‌",
+  "searchIntro": "Type one or more words of the Quran, with or without diacritics, or a place such as â€œ2:255â€‌ or â€œal-Baqara 255â€‌.",
+  "searchGoTo": "Go to this place",
+  "searchNothing": "No results",
+  "searchCount": "{total, plural, =1{{count} match} other{{count} matches}} in {verseTotal, plural, =1{{verses} verse} other{{verses} verses}}",
+  "@searchCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "verses": {
+        "type": "String"
+      }
+    }
+  },
+  "searchMore": "{n, plural, =1{and {count} more verse} other{and {count} more verses}}; narrow the search to see them",
+  "@searchMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHistory": "Recent searches",
+  "searchClearHistory": "Clear",
+  "continueReading": "Continue reading",
+  "continueReadingAt": "{surah} | verse {ayah} آ· page {page}",
+  "@continueReadingAt": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "openLabel": "Open",
+  "wordStudy": "Word study",
+  "wordMeanings": "Word meanings",
+  "wordPickHint": "Tap the word you want to study",
+  "wordStudyChoose": "Choose one of the verse's words",
+  "wordMeaningTitle": "Meaning",
+  "wordNoMeaning": "Al-Muyassar fi Gharib al-Quran has no entry for this word.",
+  "wordRootTitle": "Root",
+  "wordLemma": "Lemma",
+  "wordNoRoot": "The Quranic Arabic Corpus gives no root for this word.",
+  "wordNoCorpusData": "The Quranic Arabic Corpus has no data for this word.",
+  "rootOccurrencesTitle": "Where the root occurs",
+  "rootOccurrencesCount": "Words: {words}, verses: {verses}",
+  "verseNoMeanings": "Al-Muyassar fi Gharib al-Quran has no entries for this verse.",
+  "wordStudyVerse": "{surah}, verse {ayah}",
+  "downloadAllTitle": "Downloads Center",
+  "downloadAllCount": "{done} of {total} done",
+  "@downloadAllCount": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "themeArtCredit": "Ornaments: quran-assets by Quran.ws, developed by Abdullah Ibeid (github.com/quran-ws/quran-assets). Those traced from mushafs are under CC BY-NC-SA 4.0; the designs belong to the King Fahd Complex and other publishers.",
+  "khatmaTitle": "Khatma",
+  "khatmaPrimaryLabel": "Primary khatma",
+  "khatmaOtherPlans": "Other khatmas",
+  "khatmaSetPrimary": "Set as primary",
+  "khatmaPause": "Pause",
+  "khatmaResume": "Resume",
+  "khatmaPaused": "Paused",
+  "khatmaStepPlan": "Plan",
+  "khatmaStepSchedule": "Schedule",
+  "khatmaStepReview": "Review",
+  "khatmaLoadFailed": "Couldn't load khatma setup data: {error}",
+  "@khatmaLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaCreateFailed": "Couldn't create the khatma: {error}",
+  "@khatmaCreateFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaKindLabel": "Plan type",
+  "khatmaSettings": "Khatma settings",
+  "khatmaTabPlan": "Plan",
+  "khatmaTabStats": "Statistics",
+  "khatmaStatsPageEquivalents": "Page equivalents",
+  "khatmaStatsSessions": "Reading sessions",
+  "khatmaStatsMinutes": "Reading minutes",
+  "khatmaStatsNoActivity": "No khatma reading recorded in this period.",
+  "khatmaStatsWeek": "Week",
+  "khatmaStatsMonth": "Month",
+  "khatmaStatsYear": "Year",
+  "khatmaStatsPreviousPeriod": "Previous period",
+  "khatmaStatsNextPeriod": "Next period",
+  "khatmaReminderForPlan": "Khatma: {plan}",
+  "@khatmaReminderForPlan": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaReminderMissedTitle": "Still time for {plan}",
+  "@khatmaReminderMissedTitle": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaReminderMissedBody": "Today's portion: pages {from} to {to}.",
+  "@khatmaReminderMissedBody": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaReminderRecoveryTitle": "A catch-up plan for {plan}",
+  "@khatmaReminderRecoveryTitle": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaReminderRecoveryBody": "Today's portion is pages {from} to {to}. Open the plan to review gentle catch-up options.",
+  "@khatmaReminderRecoveryBody": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaReminderTargetTitle": "One day until {plan} is due",
+  "@khatmaReminderTargetTitle": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaReminderTargetBody": "Review your progress and plan before the target date.",
+  "khatmaReminderCompletedTitle": "Khatma completed: {plan}",
+  "@khatmaReminderCompletedTitle": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaReminderCompletedBody": "You completed the khatma. May Allah accept it from you.",
+  "khatmaReminderPlanLimit": "Reminders can be enabled for up to 20 open khatmas.",
+  "khatmaSaveSettings": "Save settings",
+  "khatmaSaveFailed": "Couldn't save khatma settings: {error}",
+  "@khatmaSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaAutoRestart": "Start this plan again when it finishes",
+  "khatmaReplan": "Adjust the plan",
+  "khatmaCatchUpToday": "Finish the missed portion today",
+  "khatmaCatchUpGradually": "Catch up gradually",
+  "khatmaCompletionBody": "You completed this khatma. May Allah accept it from you.",
+  "khatmaReusePlan": "Use this plan again",
+  "khatmaKindFull": "Full Quran",
+  "khatmaKindPartial": "Selected range",
+  "khatmaKindDaily": "Daily wird",
+  "khatmaKindCustom": "Custom range",
+  "khatmaPresetLabel": "Template",
+  "khatmaPresetCustom": "Custom plan",
+  "khatmaPresetMonth": "One month",
+  "khatmaPresetRamadan30": "Ramadan: {n, plural, =1{{days} day} other{{days} days}}",
+  "@khatmaPresetRamadan30": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaPresetRamadanTwice": "Two khatmas in Ramadan",
+  "khatmaPresetBeforeLastTen": "Before the last ten nights",
+  "khatmaPresetWeekly": "One week",
+  "khatmaPresetDailyJuz": "A juz a day",
+  "khatmaFromSurah": "From surah",
+  "khatmaToSurah": "To surah",
+  "khatmaFromAyah": "From verse",
+  "khatmaToAyah": "To verse",
+  "khatmaRangeError": "Choose a start verse before the end verse.",
+  "khatmaScheduleMode": "Schedule",
+  "khatmaScheduleAdaptive": "Adaptive",
+  "khatmaScheduleFixed": "Fixed",
+  "khatmaRestDays": "Rest days (optional)",
+  "khatmaAtLeastOneReadingDay": "Keep at least one reading day each week.",
+  "khatmaCountingMode": "How reading counts",
+  "khatmaCountWirdConfirm": "Confirm Wird (Recommended)",
+  "khatmaCountWirdConfirmSubtitle": "Today's wird counts only once you confirm you finished it",
+  "wirdConfirmDone": "Confirm wird completion",
+  "wirdCompletedCelebration": "Congratulations! Today's wird is marked complete",
+  "wirdEndOfPortion": "End of today's wird reached",
+  "wirdEndOfPortionQuestion": "Have you completed today's wird?",
+  "wirdCompletedToday": "Today's wird completed",
+  "wirdLater": "Later",
+  "khatmaCountAuto": "Count automatically",
+  "khatmaCountAsk": "Ask each time",
+  "khatmaCountManual": "Only when I mark it",
+  "khatmaMakePrimary": "Make this the primary khatma",
+  "khatmaUnitRub": "Quarter hizb",
+  "khatmaReviewRange": "Range: {from}â€“{to}",
+  "@khatmaReviewRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaNew": "New khatma",
+  "khatmaEmptyTitle": "No khatma yet",
+  "khatmaEmptyBody": "Plan a full reading of the mushaf: choose an end date or a daily amount. Pages you read in the mushaf are counted automatically.",
+  "khatmaDefaultName": "My khatma",
+  "khatmaNameLabel": "Name",
+  "khatmaByDate": "By end date",
+  "khatmaByAmount": "By daily amount",
+  "khatmaEndDateLabel": "End date",
+  "khatmaAmountLabel": "Amount a day",
+  "khatmaUnitPage": "Pages",
+  "khatmaUnitJuz": "Juz",
+  "khatmaUnitHizb": "Hizb",
+  "khatmaAboutPerDay": "About {n, plural, =1{{count} page} other{{count} pages}} a day",
+  "khatmaDuration": "{n, plural, =1{{count} day} other{{count} days}}, finishing on {date}",
+  "khatmaEditionNote": "In the pages of {edition}",
+  "khatmaReminder": "Daily reminder",
+  "khatmaReminderOff": "No reminder",
+  "khatmaStart": "Start the khatma",
+  "khatmaReplaceTitle": "A khatma is open",
+  "khatmaReplaceBody": "The current khatma and its log are removed when a new one starts.",
+  "khatmaToday": "Today's portion",
+  "khatmaPagesRange": "Pages {from} to {to}",
+  "khatmaPagesCount": "{count} pages",
+  "khatmaReadNow": "Read now",
+  "khatmaMarkRead": "I read it elsewhere",
+  "khatmaTodayDone": "Today's portion is read",
+  "khatmaContinue": "Keep reading",
+  "khatmaProgress": "{done} of {n, plural, =1{{total} page} other{{total} pages}}",
+  "khatmaDaysLeft": "Days left: {count}",
+  "khatmaEnds": "Ends on {date}",
+  "khatmaBehindTitle": "Pages from earlier days: {count}",
+  "khatmaBehindBody": "They join today's portion. Choose whether to finish them today, catch up gradually, spread the remaining amount, or move the end date.",
+  "khatmaSpread": "Spread over the days left",
+  "khatmaExtend": "Move the end date",
+  "khatmaComplete": "Khatma complete",
+  "khatmaCompletedOn": "Completed on {date}",
+  "khatmaPast": "Past khatmas",
+  "khatmaDelete": "Delete the khatma",
+  "khatmaDeleteBody": "This khatma's log is removed.",
+  "khatmaTileStart": "Start",
+  "khatmaTilePages": "Today: {count}",
+  "khatmaReminderTitle": "Khatma portion",
+  "khatmaReminderBody": "Today: pages {from} to {to}",
+  "khatmaReminderChannel": "Khatma reminders",
+  "homeTodayTitle": "Today",
+  "widgetNoKhatma": "Start a khatma in Noor Al-Tilawah",
+  "reportsTitle": "Reading reports",
+  "reportsWeek": "Last 7 days",
+  "reportsMonth": "Last 30 days",
+  "reportsDays": "Reading days",
+  "reportsPages": "Pages",
+  "reportsReadingMinutes": "Reading minutes",
+  "reportsListeningMinutes": "Listening minutes",
+  "reportsEmpty": "Your reading and listening appear here automatically.",
+  "reportsDayRead": "A day with reading or listening",
+  "streakReadToday": "You read today.",
+  "streakWelcome": "Welcome back. Pick up where you left off.",
+  "readDaysOfLast": "You read on {read} of the last {n, plural, =1{day} other{{days} days}}",
+  "streakNotesToggle": "Gentle notes",
+  "streakNotesHint": "Calm notes on your reading; they never count days in a row or show missed days.",
+  "journalTitle": "Tadabbur journal",
+  "journalSearch": "Search your notes",
+  "journalEmpty": "No notes yet. Long-press a verse in the mushaf and choose â€œReflection noteâ€‌.",
+  "journalNoMatch": "No notes contain these words.",
+  "journalAdd": "Reflection note",
+  "journalHint": "Write your note on the verse",
+  "journalEdit": "Edit",
+  "journalOpenVerse": "Open the verse",
+  "journalVerseRef": "{surah} | verse {ayah}",
+  "journalSaved": "Note saved",
+  "journalEarlier": "Your notes on this verse",
+  "elderlyMode": "Elderly mode",
+  "elderlyModeHint": "Larger text, larger buttons with their names, clearer colours, a home with only the essentials, the mushaf page as large as possible, and calmer transitions",
+  "searchModeWords": "By words",
+  "searchModeMeaning": "By meaning",
+  "searchMeaningHint": "Describe an idea in your own words",
+  "searchMeaningIntro": "Describe an idea in your own words, in Arabic or English, such as â€œpatience in hardshipâ€‌ or â€œkindness to parentsâ€‌, and the verses whose meaning in al-Tafsir al-Muyassar and the translations is closest appear. Each verse is shown with its text, and the text that matched exactly as its source has it.",
+  "searchMatchedIn": "Matched in: {source}",
+  "searchMeaningCount": "{n, plural, =1{{count} verse} other{{count} verses}}",
+  "semanticPackName": "Search-by-meaning pack",
+  "semanticPackOffer": "This searches the words of the meaning texts for now. Download the search-by-meaning pack (about {size} MB) to find verses by their meaning even in other words, offline.",
+  "semanticPackDownload": "Download the pack",
+  "semanticPackDownloading": "Downloading: {percent}%",
+  "semanticPackVerifying": "Checking and installing the packâ€¦",
+  "semanticPackFailed": "The download failed. Please try again.",
+  "semanticPackLoading": "Preparing search by meaningâ€¦",
+  "semanticPackError": "The search-by-meaning pack could not be opened; searching by words instead.",
+  "semanticResultsNote": "Approximate results, closest meaning first. Read each verse in its place and in its tafsir.",
+  "verseLabel": "Surah {surah}, verse {ayah}",
+  "pageLabelFull": "Page {page}, {surah}",
+  "markThisVerse": "Set or remove the reading mark at this verse",
+  "loadingPage": "Loading page {page}",
+  "clearSearch": "Clear the search",
+  "previousPageNumber": "Previous page",
+  "nextPageNumber": "Next page",
+  "showMenus": "Show the menus",
+  "hideMenus": "Hide the menus",
+  "downloadSurah": "Download surah {surah}",
+  "retryDownloadSurah": "Retry downloading surah {surah}",
+  "deleteSurahDownload": "Surah {surah} is downloaded. Delete it",
+  "downloadingSurah": "Downloading surah {surah}",
+  "verseCounter": "Verse {current} of {total}",
+  "downloadPercentSpoken": "{percent}% downloaded",
+  "hifzTitle": "Memorization",
+  "hifzTileNote": "Review and recite",
+  "hifzToday": "Today's review",
+  "hifzNothingDue": "Nothing is due today.",
+  "hifzNothingDueHint": "Recite a page, a quarter or a surah and grade it; it then joins spaced review.",
+  "hifzStartTest": "Start a test",
+  "hifzMap": "Hifz map",
+  "hifzMapHint": "Each page is coloured by how firmly it is memorized, with a mark that reads without colour.",
+  "hifzAllUnits": "All review units",
+  "hifzDueToday": "Due today",
+  "hifzDueOn": "Due {date}",
+  "hifzQuarter": "Quarter {number}",
+  "hifzUnitPage": "Page",
+  "hifzUnitQuarter": "Quarter",
+  "hifzUnitSurah": "Surah",
+  "hifzChooseUnit": "What will you recite?",
+  "hifzNumberRange": "Number, 1 to {max}",
+  "hifzBegin": "Begin",
+  "hifzRemove": "Remove from review",
+  "revealNextWord": "Next word",
+  "revealNextVerse": "Next verse",
+  "revealAll": "All",
+  "endRecite": "End the test",
+  "verseRemembered": "Remembered",
+  "verseMissed": "Missed",
+  "testCounts": "Remembered {remembered} آ· Missed {missed}",
+  "revealByLine": "This edition has no word positions for this verse, so it is revealed line by line.",
+  "gradeUnit": "Grade",
+  "gradeTitle": "How did it go?",
+  "gradeSuggested": "Suggested from the verse results",
+  "gradeAgain": "Again",
+  "gradeHard": "Hard",
+  "gradeGood": "Good",
+  "gradeEasy": "Easy",
+  "gradeSaved": "Next review: {date}",
+  "similarVerses": "Similar verses",
+  "similarCount": "Similar ({count})",
+  "similarThisVerse": "This verse",
+  "similarFollowing": "and the verse after it",
+  "strengthNone": "Not memorized",
+  "strengthWeak": "Weak",
+  "strengthFair": "Fair",
+  "strengthGood": "Good",
+  "strengthStrong": "Strong",
+  "mapPages": "Pages",
+  "mapSurahs": "Surahs",
+  "mapZoomIn": "Zoom in",
+  "mapZoomOut": "Zoom out",
+  "mapCell": "{name}: {strength}",
+  "tajweedColors": "Tajweed colours",
+  "tajweedColorsHint": "Colours only the letters a rule applies to, in the colours you choose",
+  "tajweedLegend": "Tajweed colour key",
+  "tajweedRuleColors": "Colour of each rule",
+  "tajweedNoColor": "No colour",
+  "tajweedReset": "Restore the default colours",
+  "tajweedPickColor": "Colour of â€œ{rule}â€‌",
+  "tajweedSourceNote": "Where each rule applies comes from the quran-tajweed data (Collin Fair, CC BY 4.0). It is machine-generated and not yet reviewed by a qualified reader. A letterâ€™s place inside its word is estimated, and in the Shamarly edition some word bounds are estimated too.",
+  "tajweedLegendHint": "Long-press the colouring button on the page to show this key.",
+  "tajweedHueCrimson": "Dark red",
+  "tajweedHueRed": "Red",
+  "tajweedHueOrange": "Orange",
+  "tajweedHueGold": "Gold",
+  "tajweedHueGreen": "Green",
+  "tajweedHueLightGreen": "Light green",
+  "tajweedHueTeal": "Teal",
+  "tajweedHueBlue": "Blue",
+  "tajweedHuePurple": "Purple",
+  "tajweedHuePink": "Pink",
+  "tajweedHueGrey": "Grey",
+  "tajweedHueViolet": "Violet",
+  "tajweedHueAmber": "Amber",
+  "tajweedNoDataRiwaya": "No tajweed colouring in the riwaya mushafs (Warsh, Qalun, al-Duri, Shuâ€کbah): there is no reliable rule data for these riwayat yet, and we add no rule without a source. The colouring works in the Hafs mushafs.",
+  "tajweedHamzatWasl": "Hamzat al-Wasl",
+  "tajweedLamShamsiyyah": "Lam al-Shamsiyyah",
+  "tajweedSilent": "Silent",
+  "tajweedMadd2": "Madd, regular (2 harakat)",
+  "tajweedMadd246": "Madd al-Aarid / al-Leen (2, 4, 6 harakat)",
+  "tajweedMaddMuttasil": "Madd al-Muttasil (4, 5 harakat)",
+  "tajweedMaddMunfasil": "Madd al-Munfasil (4, 5 harakat)",
+  "tajweedMadd6": "Madd Laazim (6 harakat)",
+  "tajweedGhunnah": "Ghunnah",
+  "tajweedIkhfa": "Ikhfa",
+  "tajweedIkhfaShafawi": "Ikhfa Shafawi",
+  "tajweedIqlab": "Iqlab",
+  "tajweedIdghaamGhunnah": "Idghaam with Ghunnah",
+  "tajweedIdghaamNoGhunnah": "Idghaam without Ghunnah",
+  "tajweedIdghaamShafawi": "Idghaam Shafawi",
+  "tajweedIdghaamMutajanisayn": "Idghaam Mutajaanisain",
+  "tajweedIdghaamMutaqaribayn": "Idghaam Mutaqaaribain",
+  "tajweedQalqalah": "Qalqalah",
+  "editionWarsh": "Madina Mushaf: Warsh from Nafi",
+  "editionQalun": "Madina Mushaf: Qalun from Nafi",
+  "editionDouri": "Madina Mushaf: al-Duri from Abu Amr",
+  "editionShubah": "Madina Mushaf: Shu'bah from Asim",
+  "riwayaWarsh": "Warsh from Nafi",
+  "riwayaQalun": "Qalun from Nafi",
+  "riwayaDouri": "al-Duri from Abu Amr",
+  "riwayaShubah": "Shu'bah from Asim",
+  "riwayatTitle": "Other riwayat",
+  "riwayaEditionDesc": "The King Fahd Complex's Madina mushaf in this riwaya, with its own verse count and numbers. Tafsir, translation and bookmarks link to the matching verses in Hafs's count.",
+  "riwayaGaps": "In the riwaya editions: no word highlighting while listening (their recitations are timed by verse only), and no hizb or quarter in the frame (the page carries its own printed signs).",
+  "riwayaNoWordBoxes": "This riwaya's downloaded pages carry no word boxes, so the divine names are not coloured and words cannot be picked. The newer page pack carries them.",
+  "riwayaWordNoStudy": "No word study for this word here: word study is built on the words of Hafs, and opens for a riwaya's word only when it is the same word, letter for letter, in the same verse of Hafs.",
+  "riwayaTafsirNote": "Verse {ayah} of surah {surah} in {riwaya} matches, in the count of Hafs: {hafs}. The tafsir, translation and verse text below follow Hafs.",
+  "riwayaNoHafs": "no verse in the count of Hafs",
+  "hafsVerseOne": "verse {number}",
+  "hafsVerseRange": "verses {from} to {to}",
+  "riwayaVerseText": "The verse in {riwaya}",
+  "riwayaRecitersNote": "Recitations in {riwaya}",
+  "reciterPhotosTitle": "Reciter photos",
+  "reciterPhotosNote": "From Wikimedia Commons, resized and cropped by Noor Al-Tilawah.",
+  "reciterPhotoWithPermission": "Creative Commonsâ€“licensed photos",
+  "reciterPhotoCredit": "{author}, {license}",
+  "unknownAuthor": "Unknown author",
+  "otherRiwayaReciters": "Reciters of other riwayat",
+  "otherRiwayaHint": "Chosen from the mushaf of their riwaya, whose verses are numbered differently.",
+  "reciterOfRiwaya": "Riwaya of {riwaya}",
+  "copyVerses": "Copy",
+  "shareVerseText": "Share as text",
+  "shareVerseImage": "Share as image",
+  "sharePreparing": "Preparing the imageâ€¦",
+  "shareImageFailed": "Could not prepare the image",
+  "shareSurahImage": "Share the surah as images",
+  "shareImageTitle": "Share as image",
+  "shareImageOf": "{n} of {total}",
+  "@shareImageOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePreviousImage": "Previous picture",
+  "shareNextImage": "Next picture",
+  "shareButton": "Share",
+  "saveToPhotos": "Save to Photos",
+  "savedToPhotos": "Saved to Photos",
+  "savedToFolder": "Saved in {folder}",
+  "@savedToFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "saveToPhotosFailed": "Could not save to Photos",
+  "shareImageRiwayaUnavailable": "This riwaya's text and font are not on this device yet, so its verses cannot be shared as images. Download its pages first.",
+  "backupTitle": "Backup",
+  "backupExport": "Save a backup",
+  "backupExportHint": "One file with your bookmarks, marks, reading position, khatma, reports, tadabbur notes and hifz progress, and your settings. Keep it, or send it to yourself.",
+  "backupImport": "Restore from a backup",
+  "backupImportHint": "Merges the backup with what is on this device: nothing is deleted, the newer copy wins where they differ, and the settings come back as they were in the backup.",
+  "backupDone": "Restored: {added} new, {updated} updated",
+  "@backupDone": {
+    "placeholders": {
+      "added": {
+        "type": "String"
+      },
+      "updated": {
+        "type": "String"
+      }
+    }
+  },
+  "backupInvalid": "This file is not a Noor Al-Tilawah backup",
+  "backupFailed": "That did not work",
+  "playbackSpeedLabel": "Recitation speed",
+  "playbackSpeedValue": "أ—{value}",
+  "@playbackSpeedValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "storageTitle": "Storage and downloads",
+  "storageOpen": "Storage and downloads",
+  "storageOpenHint": "What is downloaded on this device and how big it is; delete what you do not need",
+  "storageIntro": "Everything the app downloaded to this device. You can delete any of it and download it again later. Your own data (bookmarks, khatma, notes) is not listed here and is never touched.",
+  "storageTotal": "Total: {size}",
+  "@storageTotal": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageBundled": "Comes with the app",
+  "storageSize": "{mb} MB",
+  "@storageSize": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "storageAudioOf": "{name}'s recitations",
+  "@storageAudioOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storageSemantic": "Search-by-meaning pack",
+  "storageTiming": "Recitation timing updates",
+  "storagePartial": "Unfinished downloads",
+  "storagePartialHint": "What is left of downloads that stopped; safe to delete",
+  "storageClean": "Clean up",
+  "storageDeleteAsk": "Delete {name} ({size})?",
+  "@storageDeleteAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageFreed": "Freed {size}",
+  "@storageFreed": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageEmpty": "Nothing is downloaded beyond what comes with the app",
+  "storageUnknown": "Other files",
+  "asbabTitle": "Occasions of revelation",
+  "asbabCount": "Occasions of revelation ({count})",
+  "bookCitationTahqiq": "ed. {name}",
+  "bookCitationVolume": "vol. {volume}",
+  "bookCitationPage": "p. {page}",
+  "bookCitationPages": "pp. {from}â€“{to}",
+  "storageBook": "Book: {title}",
+  "storageBooksAvailable": "Books you can download",
+  "bookPackDownload": "Download",
+  "munasabatTitle": "Connections between verses",
+  "munasabatCount": "Connections between verses ({count})",
+  "wujuhTitle": "Senses of the word in the Quran",
+  "bookKindTafsir": "Tafsir",
+  "bookEntryVerses": "Verses {from}â€“{to}",
+  "continuousView": "Continuous view",
+  "underVerseTitle": "Under each verse",
+  "underArabicOnly": "Arabic only",
+  "underTranslation": "Arabic with a translation",
+  "underTranslationHint": "Choose one or two",
+  "underMuyassar": "Arabic with al-Tafsir al-Muyassar",
+  "splitTranslationLabel": "Beside the page on wide screens",
+  "splitTranslationHint": "The page as printed, with your choice for its verses beside it",
+  "nextSurah": "Next surah",
+  "previousSurah": "Previous surah",
+  "hafsTextNote": "The text here is in the Hafs riwaya",
+  "twoPageSpread": "Two facing pages",
+  "twoPageSpreadHint": "On wide screens held sideways, like an open mushaf",
+  "landscapeFitLabel": "Page in landscape",
+  "landscapeFitWidth": "Fit to width",
+  "landscapeFitWidthHint": "The page as wide as the screen, read by scrolling down",
+  "landscapeFitPage": "Whole page",
+  "landscapeFitPageHint": "The whole page fitted to the screen height",
+  "oneVerse": "Verse by verse",
+  "oneVerseHint": "One verse a screen in large print, the phone sideways",
+  "oneVerseAutoOff": "Auto-turn is off. Tap to turn it on",
+  "oneVerseAutoOn": "Turns to the next verse every {n, plural, =1{second} other{{seconds} seconds}}. Tap to change",
+  "@oneVerseAutoOn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "oneVerseAutoShort": "Auto",
+  "secondsShort": "{n} s",
+  "@secondsShort": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "searchScopeAll": "The whole mushaf",
+  "searchScopeJuz": "In a juz",
+  "searchScopeSurah": "In a surah",
+  "whatsNewTitle": "What's new",
+  "whatsNewDone": "OK",
+  "newOneVerse": "Verse by verse",
+  "newOneVerseBody": "A button under the page turns the phone sideways and shows one verse in large print, with an optional auto-turn.",
+  "newUnderVerse": "Translation under the verse",
+  "newUnderVerseBody": "The continuous view, from the page's tools: one or two translations, or al-Muyassar, under each verse.",
+  "newShare": "Copy and share",
+  "newShareBody": "Copy a verse, or share it as text or as a picture in Noor Al-Tilawah's design, even over a page break. Long-press the surah's name above the page to share the whole surah as pictures.",
+  "newSpread": "Two facing pages",
+  "newSpreadBody": "On a tablet or a wide screen held sideways, the mushaf opens like a printed copy.",
+  "newWidgets": "Widgets",
+  "newWidgetsBody": "Today's khatma portion and reading shortcuts on the home screen, and a Listen tile in Quick Settings.",
+  "newBackup": "Backup",
+  "newBackupBody": "Save your bookmarks, khatma, notes and settings in one file, and restore them on any device.",
+  "carContinue": "Continue where you stopped reading",
+  "carReciters": "Reciters",
+  "pagesMapCurrent": "Current page",
+  "pagesMapRead": "Read in the khatma",
+  "pagesMapMarked": "Has a bookmark",
+  "pagesRange": "p. {first}â€“{last}",
+  "pagesMapJuzRead": "{read} of {total} read",
+  "focusModeTitle": "Focus mode",
+  "focusModeHint": "The page alone, with no frame and nothing under it, and a thin bar at the top",
+  "focusToolsLabel": "Showing the tools",
+  "focusToolsButton": "Simple buttons",
+  "focusToolsButtonHint": "Three small buttons in the top bar",
+  "focusToolsMenu": "Menu",
+  "focusToolsMenuHint": "A long press on the page opens a window with every tool",
+  "pageTurnLabel": "Page turn effect",
+  "pageTurnNormal": "Normal",
+  "pageTurnNormalHint": "The page slides aside",
+  "pageTurnCurl": "3D page flip",
+  "pageTurnCurlHint": "The page turns over like paper",
+  "pageTurnBend": "Paper curl",
+  "pageTurnBendHint": "The page curls round with your finger like paper, its back showing",
+  "pageTurnFold": "Light curl",
+  "pageTurnFoldHint": "The page's edge folds back with your finger, lighter on the device",
+  "pageTurnFade": "Fade",
+  "pageTurnFadeHint": "The next page fades in over the last",
+  "pageFillLabel": "Filling the screen",
+  "pageFillLines": "Spread the lines",
+  "pageFillLinesHint": "Each line as wide as the screen, the lines spread over its height",
+  "pageFillStretch": "Spread + slight stretch",
+  "pageFillStretchHint": "Plus up to 12% wider where the page fills the height",
+  "pageFillFull": "Full stretch",
+  "pageFillFullHint": "The page fills the screen both ways, which changes the letters' shape",
+  "playerStyleLabel": "Player style",
+  "playerStyleAuto": "Automatic",
+  "playerStyleAutoHint": "The normal player when reading, the focus player in focus mode",
+  "playerStyleNormal": "Normal",
+  "playerStylePill": "Focus",
+  "playerStylePillHint": "Small and see-through, with play, settings and close",
+  "playerStyleButton": "Single button",
+  "playerStyleButtonHint": "A small button: tap to play or pause, long press for the menu",
+  "focusExit": "Exit focus",
+  "focusTools": "Tools",
+  "focusShowTools": "Show the tools",
+  "focusHideTools": "Hide the tools",
+  "focusMenus": "Menus",
+  "focusPageTools": "Page tools",
+  "playerFull": "Full player",
+  "tajweedMarksSubtitle": "Tajweed rules: colours and places",
+  "tajweedMarksHint": "Each rule in the colour the mushaf pages give it, and every place it falls in the mushaf. Tap a rule to see its places, and a place to open its page.",
+  "tajweedRuleCount": "Verses: {verses} آ· Coloured letters: {letters}",
+  "tajweedPlaceAt": "{surah} {ayah} آ· page {page}",
+  "tajweedIndexColorNote": "Colours as the pages draw them now: your choice, or the default. Change them in Mushaf look.",
+  "tajweedIndexLoadError": "The places of this rule could not be read.",
+  "tajweedMarksInkNote": "Where a rule falls on a mark alone (like the small meem), the mark stays in the text colour here: the font cannot colour a mark without part of its letter. The mushaf page shows it in colour.",
+  "assistantTitle": "Assistant",
+  "assistantIntro": "Help with using the app and the mushaf",
+  "tajweedMarksTitle": "Tajweed marks",
+  "moreLabel": "More",
+  "wirdIndicator": "Today's portion: {read} of {total}",
+  "khatmaContinueMine": "Continue my khatma",
+  "askCreditLine": "Your last reading is part of â€œ{plan}â€‌. Count it?",
+  "askCreditCount": "Count it",
+  "askCreditNo": "No",
+  "khatmaPendingTitle": "Readings waiting to be counted",
+  "khatmaPendingOn": "Reading on {date}",
+  "tasmeeTitle": "Recitation practice",
+  "tasmeeDescription": "Recite from memory. Noor Al-Tilawah listens on this device, reveals words, and marks possible mistakes. Audio is not sent anywhere; tajweed is not graded.",
+  "tasmeeSelectRange": "Choose a practice range",
+  "tasmeeSurah": "Surah",
+  "tasmeeJuz": "Juz",
+  "tasmeeHizb": "Hizb",
+  "tasmeeFirstHalf": "First",
+  "tasmeeSecondHalf": "Second",
+  "tasmeeFromSecondQuarter": "Start from the second quarter",
+  "tasmeeMode": "Practice mode",
+  "tasmeeContinuous": "Continuous",
+  "tasmeeVerseByVerse": "Verse by verse",
+  "tasmeeInvalidRange": "Check the selected range numbers.",
+  "tasmeeDownloadModel": "Download recitation model",
+  "tasmeeListening": "Listening",
+  "tasmeeNotListening": "Tap to start and recite from memory",
+  "tasmeeModelLoad": "Preparing model",
+  "tasmeeWordWrong": "Mistake",
+  "tasmeeWordSkipped": "Skipped",
+  "tasmeeSessionComplete": "Recitation complete",
+  "tasmeeSessionDoubtful": "{n, plural, =1{{count} unsure word, not counted in the accuracy} other{{count} unsure words, not counted in the accuracy}}",
+  "@tasmeeSessionDoubtful": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tasmeeAccuracy": "Accuracy",
+  "tasmeeAccuracyShort": "accuracy",
+  "tasmeeAcrossSurahs": "{fromSurah} {fromAyah} â€“ {toSurah} {toAyah} آ· {mode}",
+  "tasmeeAyah": "Verse",
+  "tasmeeCancelDownload": "Cancel download",
+  "tasmeeClearHistory": "Clear the tasmee history",
+  "tasmeeClearHistoryBody": "What the app keeps of your past sessions (the last tasmee) is removed. No audio is ever kept.",
+  "tasmeeClearHistoryHint": "The last tasmee and its result",
+  "tasmeeTrainTitle": "Help us improve and train the model with your recordings",
+  "tasmeeTrainBody": "On the آ«Tasmee trainingآ» platform you recite verses from memory and donate your recording, so the tasmee model learns and gets more accurate. Taking part is entirely optional.",
+  "tasmeeTrainHowTitle": "How to take part?",
+  "tasmeeTrainStep1": "Create an account with your email and accept the participation terms.",
+  "tasmeeTrainStep2": "Pick a surah and a range of verses, and recite them from memory into the microphone. Each recording can be up to two minutes.",
+  "tasmeeTrainStep3": "Record in a quiet place, close to the microphone, clearly and at a comfortable pace. Both correct recitations and deliberate mistakes are needed for training.",
+  "tasmeeTrainStep4": "Volunteers review your recording before it joins the training data.",
+  "tasmeeTrainPrivacy": "Privacy: we ask only for your email and birth year; anyone under 18 needs parental consent. Accepted recordings are shared under CC BY 4.0, raw files are never public, and you can delete your recordings at any time.",
+  "tasmeeTrainOpen": "Open the training platform",
+  "tasmeeTrainOpenFailed": "Couldn't open the browser. Open train.altibyan.app manually.",
+  "tasmeeClose": "Close",
+  "tasmeeConfirm": "Confirm",
+  "tasmeeContinueLast": "Continue",
+  "tasmeeContinuousHint": "Read on; each word appears in place as you read it",
+  "tasmeeDefaultsNote": "Defaults come from Settings â€؛ Tasmee",
+  "tasmeeDeleteModel": "Delete the model",
+  "tasmeeDeleteModelBody": "The tasmee model is removed from this device. You will need to download it again before the next tasmee.",
+  "tasmeeDone": "Done",
+  "tasmeeDownloadShort": "Get model",
+  "tasmeeDownloadSize": "Download ({size} MB)",
+  "tasmeeDurationWords": "{minutes} min {seconds} s آ· {n, plural, =1{{words} word} other{{words} words}}",
+  "tasmeeElapsed": "Time",
+  "tasmeeEnd": "Finish",
+  "tasmeeFeedback": "While reciting",
+  "tasmeeFinishing": "Finishingâ€¦",
+  "tasmeeFromPage": "From page",
+  "tasmeeFromSurah": "From surah",
+  "tasmeeHelp": "Help",
+  "tasmeeHint": "Hint",
+  "tasmeeHistory": "History",
+  "tasmeeKindHalfHizb": "Half hizb",
+  "tasmeeKindHizb": "Hizb",
+  "tasmeeKindJuz": "Juz",
+  "tasmeeKindPages": "Pages",
+  "tasmeeKindQuarter": "Quarter",
+  "tasmeeKindSurah": "Surah",
+  "tasmeeKindThreeQuarters": "آ¾ hizb",
+  "tasmeeKindVerses": "Verses",
+  "tasmeeLastSession": "Last tasmee: {range} آ· {accuracy}",
+  "tasmeeLenient": "Lenient",
+  "tasmeeLenientHint": "Accepts a word heard less exactly",
+  "tasmeeLess": "Less",
+  "tasmeeListeningVerse": "Verse {ayah}: listening",
+  "tasmeeMarkAndGoOn": "Mark and go on",
+  "tasmeeMedium": "Medium",
+  "tasmeeMediumHint": "Forgives one letter in a long word",
+  "tasmeeMicOff": "Microphone access is off",
+  "tasmeeMicPrivacy": "Tasmee listens on this device only. Nothing is sent or kept.",
+  "tasmeeMistakes": "{count} mistakes",
+  "tasmeeModelChecking": "Checking the sizeâ€¦",
+  "tasmeeModelDetails": "Source and licence in About this mushaf â€؛ Sources",
+  "tasmeeModelFailed": "Could not connect. Check the internet and try again.",
+  "tasmeeModelInstalled": "Model installed (version {version})",
+  "tasmeeModelMissing": "The tasmee model is not downloaded",
+  "tasmeeModelOffline": "Works offline afterwards",
+  "tasmeeModelProgress": "{done} of {total} MB",
+  "tasmeeModelRemove": "Remove it any time in Settings â€؛ Tasmee",
+  "tasmeeModelSize": "{size} MB آ· one time",
+  "tasmeeModelSizeUnknown": "One time",
+  "tasmeeModelSpace": "Space used: {size} MB",
+  "tasmeeModelTitle": "Tasmee model",
+  "tasmeeModelUpdate": "Update",
+  "tasmeeModelUpdateAvailable": "Model update available ({size} MB)",
+  "tasmeeModelUpdateKeeps": "The current model keeps working until the new one is fully downloaded, then it is removed",
+  "tasmeeModelUpdateTitle": "Update the tasmee model",
+  "tasmeeModelVoiceStays": "Your voice stays on this device, never sent or kept",
+  "tasmeeModelWifiNote": "Best on Wiâ€‘Fi; mobile data may be charged",
+  "tasmeeMore": "More",
+  "tasmeeNew": "New tasmee",
+  "tasmeeNoAudioKept": "The last tasmee is kept so you can continue. No audio is kept.",
+  "tasmeeNoMistakes": "no mistakes",
+  "tasmeeNotNow": "Not now",
+  "tasmeeNothingToReview": "Well done: no verse needs review.",
+  "tasmeeNoticeDeviceBody": "Your voice is never sent anywhere or kept.",
+  "tasmeeNoticeDeviceTitle": "It runs on your device",
+  "tasmeeNoticeMishearBody": "A word it is unsure of gets a dotted line and does not count against you.",
+  "tasmeeNoticeMishearTitle": "It can mishear",
+  "tasmeeNoticeOk": "Got it",
+  "tasmeeNoticeStart": "Got it, start",
+  "tasmeeNoticeTajweedBody": "Nor makharij, madd, or where you stop and start.",
+  "tasmeeNoticeTajweedTitle": "It does not judge tajweed",
+  "tasmeeNoticeTitle": "Tasmee checks your memorisation, not your tajweed",
+  "tasmeeNoticeWordsBody": "Did you read what is in the mushaf, word by word?",
+  "tasmeeNoticeWordsTitle": "It checks the words and their order",
+  "tasmeeOnError": "On a mistake",
+  "tasmeeOneMistake": "one mistake",
+  "tasmeeOneTo": "1 to {max}",
+  "tasmeeOpenDeviceSettings": "Open device settings",
+  "tasmeeOtherEdition": "Tasmee follows the pages of the new Madina mushaf (1441); with your edition the words appear here in order.",
+  "tasmeePause": "Pause",
+  "tasmeePaused": "Paused",
+  "tasmeeProgress": "Range recited",
+  "tasmeeQuarterOfHizb": "Quarter",
+  "tasmeeRange": "Range",
+  "tasmeeRangeSummary": "From {from} to {to} آ· {verseTotal, plural, =1{{verses} verse} other{{verses} verses}} آ· {wordTotal, plural, =1{{words} word} other{{words} words}} آ· p. {pages}",
+  "tasmeeReReadWord": "Re-read the word marked in red",
+  "tasmeeReciteAgain": "Recite these again",
+  "tasmeeReciteVerse": "Recite verse",
+  "tasmeeRedownload": "Download the model again",
+  "tasmeeRedownloadBody": "The current model is removed and downloaded again.",
+  "tasmeeRepeat": "Again",
+  "tasmeeResume": "Resume",
+  "tasmeeRetry": "Try again",
+  "tasmeeReviewRow": "Verse {ayah}, accuracy {accuracy}",
+  "tasmeeRingSemantics": "{title}, {note}: {value}",
+  "tasmeeSeconds": "{count} s",
+  "tasmeeSessionTitle": "Tasmee آ· {surah}",
+  "tasmeeSettingsNote": "Mode, mistakes, the model",
+  "tasmeeSkipWord": "Skip it",
+  "tasmeeStart": "Start",
+  "tasmeeStartReciting": "Start reciting",
+  "tasmeeStopToCorrect": "Stop to correct",
+  "tasmeeStopToCorrectHint": "Waits until you read the right word",
+  "tasmeeStrict": "Strict",
+  "tasmeeStrictHint": "The word letter for letter",
+  "tasmeeStrictness": "Matching",
+  "tasmeeSummary": "Summary",
+  "tasmeeTestByTouch": "Test yourself by tapping instead",
+  "tasmeeThisVerse": "this verse",
+  "tasmeeToPage": "To page",
+  "tasmeeToReview": "Verses to review",
+  "tasmeeToSurah": "To surah",
+  "tasmeeToastDuration": "How long a verse result shows",
+  "tasmeeVerseByVerseHint": "Tap, recite one verse, then see it whole with its result",
+  "tasmeeVerseDone": "Verse done",
+  "tasmeeVerseNumber": "Verse {ayah}",
+  "tasmeeVerseOf": "Verse {n} of {count}: tap and recite it",
+  "tasmeeVerseResult": "Verse {ayah} آ· {accuracy} آ· {detail}",
+  "tasmeeVersesHeading": "Verses",
+  "tasmeeVersesLine": "Verses {from}â€“{to} آ· {mode}",
+  "tasmeeVibration": "Vibrate on a mistake",
+  "tasmeeVibrationHint": "A light buzz when a word is marked wrong or skipped",
+  "tasmeeWholeSession": "whole tasmee",
+  "tasmeeWordCorrectedShort": "Corrected",
+  "tasmeeWordHinted": "Hinted",
+  "tasmeeAllowMicHint": "Open the device settings and allow Noor Al-Tilawah to use the microphone.",
+  "newKhatmah": "The new khatma",
+  "newKhatmahBody": "Several khatmas at once, a setup wizard with ready plans, an adaptive daily portion, clearer stats and reminders, and today's portion shown in the mushaf.",
+  "newTasmee": "Recite from memory (beta)",
+  "newTasmeeBody": "Recite from memory and each word appears in its place, with mistakes marked. It runs on your device, offline after the model download, and checks memorisation, not tajweed.",
+  "newSajdah": "Sajdah timer",
+  "newSajdahBody": "At a verse of prostration the reciter pauses and a card shows the supplications with a countdown, then the recitation resumes. Turn it on in Settings.",
+  "newAssistant": "The Assistant: help with using the app",
+  "newAssistantBody": "A new screen with the tajweed rules and their colours, each with its places in the mushaf.",
+  "newFocus": "Focus mode",
+  "newFocusBody": "The page alone, frameless and filling the screen, tools when you need them, and a small player you can drag anywhere.",
+  "newAdhan": "Adhan notifications",
+  "newAdhanBody": "Local alerts when prayer times begin, with the option to choose which prayers to be notified for. Works offline after your location is saved and permissions are granted.",
+  "tasmeeAutoUpdateModel": "Update the model automatically on Wiâ€‘Fi",
+  "tasmeeAutoUpdateModelHint": "The newer version downloads in the background; the current one keeps working until it is complete",
+  "tasmeeModelUpdated": "The tasmee model was updated to version {version}",
+  "sourceInstalledVersion": "Installed version: {version}",
+  "sourceAlsoCredited": "Also credited: {names}",
+  "navHome": "Home",
+  "homeSections": "Sections",
+  "homeContinueHint": "Continue where you stopped",
+  "interfaceStyleTitle": "Interface style",
+  "interfaceStyleHint": "The look of home, the index, settings and dialogs; the mushaf page keeps its own style",
+  "interfaceStyleMakhtuta": "Manuscript",
+  "interfaceStyleHandasi": "Geometric",
+  "interfaceStyleLayli": "Night gold",
+  "settingsGroupAppearance": "Appearance",
+  "settingsGroupListening": "Listening and recitation",
+  "settingsGroupData": "Data and privacy",
+  "newLook": "A new look",
+  "newLookBody": "Three styles to choose from in Settings: Geometric, Manuscript and Night gold, with surah names in the King Fahd Complex's calligraphy and Meccan/Medinan emblems.",
+  "newModelUpdate": "Automatic tasmee model updates",
+  "newModelUpdateBody": "When the recitation model improves, it downloads by itself on Wiâ€‘Fi, and the old one keeps working until the new one is complete.",
+  "progressSaved": "Result saved",
+  "progressNewlyMastered": "Newly mastered verses: {count}",
+  "progressStillMastered": "Mastered: {count}",
+  "progressToReview": "To review: {count}",
+  "hifzTabToday": "Today",
+  "hifzTabProgress": "Progress",
+  "hifzTabHistory": "History",
+  "hifzTabHardWords": "Hard words",
+  "hifzTabGoals": "Goals",
+  "hifzJourney": "Hifz journey",
+  "hifzJourneyLine": "{n, plural, =1{{memorized} verse memorized} other{{memorized} verses memorized}}, {mastered} mastered",
+  "hifzJourneyEmpty": "Recite what you know and your progress is kept here.",
+  "progressOverall": "Overall",
+  "progressJuzCount": "Juz",
+  "progressPagesCount": "Pages",
+  "progressVersesCount": "Verses",
+  "progressMemorized": "Memorized",
+  "progressMastered": "Mastered",
+  "progressNeedsReview": "Needs review",
+  "progressAccuracy30": "Average accuracy, last 30 days",
+  "progressBySurah": "By surah",
+  "progressByJuz": "By juz",
+  "progressLastRecited": "Last recited {date}",
+  "progressNotRecited": "Not recited yet",
+  "progressShares": "Memorized {memorized} آ· mastered {mastered}",
+  "progressAccuracy": "Accuracy {value}",
+  "progressSuggestRecite": "Memorized verses not recited yet: {count}. Recite them to master them.",
+  "progressMasteryRule": "A verse becomes â€œmasteredâ€‌ when you recite it at 90% accuracy or more.",
+  "progressEmpty": "Nothing memorized yet. Mark what you know on the map, or recite.",
+  "progressOpenMap": "Open the map",
+  "historyEmpty": "No recitation saved yet. Every session is saved here on its own: its result only, never audio.",
+  "recitationVoice": "By voice",
+  "recitationTouch": "By touch",
+  "recitationTest": "Hifz test",
+  "historyVerses": "{n, plural, =1{{count} verse} other{{count} verses}}",
+  "sessionSummary": "Session summary",
+  "sessionDelete": "Remove from history",
+  "sessionSensitivity": "Matching: {level}",
+  "sessionSlips": "Slips",
+  "hardWordsEmpty": "No hard words yet. A word you miss or skip more than once shows here.",
+  "hardWordsCount": "{n, plural, =1{{count} time} other{{count} times}} آ· last {date}",
+  "hardWordsHint": "These words' verses come first in review.",
+  "goalsEmpty": "No goals yet. Pick a ready goal or make your own.",
+  "goalNew": "New goal",
+  "goalTemplateAmma": "Juz Amma in two months",
+  "goalTemplatePageDaily": "A page a day",
+  "goalTemplateHizbWeekly": "Review a hizb a week",
+  "goalTemplateFixSurah": "Fix a surah",
+  "goalOpen": "Open goal",
+  "goalOpenHint": "Choose the range, length and unit",
+  "goalFromSurah": "From surah",
+  "goalToSurah": "To surah",
+  "goalSurah": "Surah",
+  "goalHizb": "Hizb",
+  "goalDays": "Length: {n, plural, =1{{days} day} other{{days} days}}",
+  "goalUnit": "Unit",
+  "goalCreate": "Create the goal",
+  "goalTodayWird": "Todayâ€™s portion",
+  "goalMemorize": "Memorize",
+  "goalReview": "Review",
+  "goalReviewDue": "Units due for review: {count}",
+  "goalReviewHard": "Verses with hard words: {count}",
+  "goalNothingToday": "No portion today.",
+  "goalMasteredShare": "Mastered {value}",
+  "goalLeft": "Pages left: {pages}",
+  "goalUntil": "Until {date}",
+  "goalBehind": "Pages left from past days: {pages}",
+  "goalCatchUp": "Catch up over days",
+  "goalExtend": "Move the end date",
+  "goalPause": "Pause",
+  "goalResume": "Resume",
+  "goalDelete": "Delete the goal",
+  "goalReminder": "Daily reminder",
+  "goalReminderAt": "Reminder {time}",
+  "goalReminderOff": "Turn the reminder off",
+  "goalPaused": "Paused",
+  "goalComplete": "Goal complete, may Allah bless you.",
+  "goalCountedByMastery": "Progress counts mastered recitation, not marking by hand.",
+  "goalReminderTitle": "Hifz portion",
+  "goalReminderBody": "Memorize: pages {from}â€“{to}",
+  "goalRecite": "Recite",
+  "hifzMapShowMastery": "Mastery",
+  "hifzMapShowStrength": "Strength",
+  "whatsNewHifzProgress": "Hifz journey",
+  "newJourney": "Your memorisation journey",
+  "newJourneyBody": "Every recitation is saved and measures your mastery: progress per surah and juz, a mastery map, the words you miss, and memorisation goals with a daily portion.",
+  "onbStepOf": "Step {step} of {total}",
+  "onbSkipAll": "Skip all",
+  "onbSkip": "Skip",
+  "onbInterfaceTitle": "Choose the interface style and its light",
+  "onbPageTurnTitle": "Choose how the mushaf turns its pages",
+  "onbPageTitle": "Choose how the mushaf page looks",
+  "onbReciterTitle": "Listen to the mushaf in a voice you love",
+  "onbReciterSuggest": "Download the whole mushaf recited by {name}",
+  "onbReciterSize": "About {size} MB آ· carries on in the background",
+  "onbReciterOther": "Choose another reciter",
+  "onbReciterOnline": "You can listen to any reciter online without downloading",
+  "onbDownloadingBg": "Downloading in the background: {done} of {total}",
+  "onbTasmeeTitle": "Recite and be checked",
+  "onbTasmeeBody": "Noor Al-Tilawah listens as you recite and marks slips, on your device and offline. It needs a speech model, downloaded once.",
+  "onbTasmeeDownload": "Download the model",
+  "onbTasmeeDownloading": "Downloading the model in the background: {percent}%",
+  "onbTasmeeReady": "The recitation model is ready",
+  "onbTasmeeFailed": "The download failed. You can get it later in Settings â€؛ Memorization.",
+  "onbStart": "Start reading",
+  "settingsSectionAppearance": "Appearance",
+  "settingsSectionAppearanceHint": "Style, light, language, font",
+  "settingsSectionMushaf": "Mushaf",
+  "settingsSectionMushafHint": "Edition, page look, tajweed, focus",
+  "settingsSectionListening": "Listening",
+  "settingsSectionListeningHint": "Reciters, player, sajdah timer",
+  "settingsSectionHifz": "Memorization",
+  "settingsSectionHifzHint": "Hifz, recitation check, model",
+  "settingsSectionKhatma": "Khatma & reminders",
+  "settingsSectionKhatmaHint": "Plans, reminders, daily portion",
+  "settingsSectionStorage": "Storage & backup",
+  "settingsSectionStorageHint": "Space, backup, restore",
+  "settingsSectionAssistant": "Assistant",
+  "settingsSectionAssistantHint": "Help with using the app and the mushaf",
+  "settingsSectionAbout": "About Noor Al-Tilawa",
+  "settingsSectionAboutHint": "Whatâ€™s new, sources, version",
+  "settingsSearchHint": "Search settings",
+  "settingsSearchEmpty": "No setting matches. Try another word.",
+  "settingsKhatmaPlans": "Khatma plans and reminders",
+  "settingsWirdIndicator": "Daily portion indicator on the mushaf",
+  "settingsCountListening": "Count listening toward the daily portion",
+  "settingsHifzGoals": "Memorization goals and reminders",
+  "digitsFontNote": "Every interface digit uses one clear font: a digits-only subset of IBM Plex Sans Arabic (آ© 2017 IBM Corp.), renamed because \"Plex\" is a Reserved Font Name. Licence: SIL Open Font License 1.1, which permits subsetting and modification under a new name and the same licence.",
+  "digitsFontTitle": "Interface digits font (Noor Al-Tilawah Digits)",
+  "newSettings": "Easier settings",
+  "newSettingsBody": "Settings are now eight sections with a search that takes you to any setting, plus clearer numbers across the app.",
+  "reportProblemTitle": "Report a problem",
+  "reportProblemHint": "Send us a bug, a problem or a suggestion",
+  "reportType": "Report type",
+  "reportTypeBug": "Bug",
+  "reportTypeProblem": "Problem",
+  "reportTypeSuggestion": "Suggested improvement",
+  "reportTypeOther": "Other",
+  "reportDescription": "Description",
+  "reportDescriptionHint": "What happened, where, and what you expected",
+  "reportDescriptionShort": "Write at least five characters",
+  "reportPhone": "Phone (optional)",
+  "reportPhoneInvalid": "Invalid phone number",
+  "reportEmail": "Email (optional)",
+  "reportEmailInvalid": "Invalid email address",
+  "reportContactNote": "Phone and email are optional. We use them only to reply to you, and they are deleted from your device once the report is sent.",
+  "reportDeviceTitle": "Attached to the report",
+  "reportDeviceVersion": "App version: {version}",
+  "reportDeviceSystem": "System: {platform} {os}",
+  "reportSend": "Send report",
+  "reportSent": "Your report arrived, thank you.",
+  "reportQueued": "You're offline. The report is saved and will be sent when you're back online.",
+  "reportFailed": "The report couldn't be sent. Check what you wrote and try again.",
+  "reportRateLimited": "You've just sent several reports. Try again shortly.",
+  "reportPendingCount": "Reports waiting to be sent: {n}",
+  "helpGroupUsage": "Using the app",
+  "helpGroupMarks": "Tajweed and dabt",
+  "helpGroupFaq": "FAQ and troubleshooting",
+  "onbTasmeeChecking": "Checking the model's sizeâ€¦",
+  "onbTasmeeManifestFailed": "Couldn't fetch the model's details. Check your connection and try again.",
+  "onbTasmeeUnsupported": "Recitation checking isn't available on this device yet. You can carry on with the rest of the app.",
+  "menuGo": "Go",
+  "menuPlayback": "Playback",
+  "menuView": "View",
+  "menuWindow": "Window",
+  "menuHelp": "Help",
+  "aboutApp": "About Noor Al-Tilawah",
+  "playPause": "Play or pause",
+  "verseOfDayTitle": "Verse of the Day",
+  "widgetsTitle": "Widgets",
+  "widgetVerseHint": "A verse of the Quran every day; a tap opens it in the mushaf",
+  "widgetKhatmaHint": "Today's khatma portion and the verse it starts at",
+  "widgetActionsTitle": "Noor Al-Tilawah: shortcuts",
+  "widgetActionsHint": "Continue reading, listen, search, mark today's portion read",
+  "widgetAdd": "Add",
+  "widgetHowToIos": "To add one: touch and hold the Home Screen, tap آ«+آ», and search for آ«Noor Al-Tilawahآ».",
+  "widgetHowToMac": "To add one: Control-click the desktop, choose آ«Edit Widgetsآ», and search for آ«Noor Al-Tilawahآ».",
+  "widgetHowToAndroid": "To add one: touch and hold the home screen, choose آ«Widgetsآ», and pick آ«Noor Al-Tilawahآ».",
+  "widgetRefresh": "Refresh widgets now",
+  "widgetRefreshed": "Widgets refreshed",
+  "playSurahNamed": "Listen to surah {surah}",
+  "listenNowPlaying": "Now playing",
+  "listenChooseReciter": "Choose a reciter",
+  "listenSurahs": "Surahs",
+  "listenOtherRiwayaNote": "The open mushaf does not follow these (their verses are numbered differently), and they count toward no khatma.",
+  "sectionTasbih": "Tasbih",
+  "tasbihTitle": "Tasbih",
+  "tasbihTileToday": "Today {count}",
+  "tasbihTileStart": "Start counting",
+  "tasbihCountAction": "Count",
+  "tasbihCountOf": "{count} of {target}",
+  "tasbihRounds": "{n, plural, =0{No rounds} =1{{count} round} other{{count} rounds}}",
+  "tasbihRoundLabel": "Round {count}",
+  "tasbihRoundClosed": "Round {count} complete",
+  "tasbihTimes": "{n, plural, =1{{count} time} other{{count} times}}",
+  "tasbihTarget": "Target",
+  "tasbihNoTarget": "No target",
+  "tasbihTargetMore": "Raise the target",
+  "tasbihTargetLess": "Lower the target",
+  "tasbihReset": "Start the round again",
+  "tasbihChooseDhikr": "Choose a dhikr",
+  "tasbihAppAdhkar": "From the source",
+  "tasbihMyAdhkar": "My adhkar",
+  "tasbihMine": "Added by you",
+  "tasbihAddDhikr": "Add your own dhikr",
+  "tasbihEditDhikr": "Edit dhikr",
+  "tasbihDeleteDhikr": "Delete dhikr",
+  "tasbihDhikrText": "Text",
+  "tasbihDhikrTextHint": "Write the dhikr as you want to see it",
+  "tasbihDhikrReference": "Reference (optional)",
+  "tasbihMineNote": "Shown as â€œAdded by youâ€‌ and not attributed to any source.",
+  "tasbihSave": "Save dhikr",
+  "tasbihSourceLine": "Source: {source}, {license} licence",
+  "tasbihEmpty": "No adhkar yet. Add your own to start.",
+  "tasbihLog": "Daily log",
+  "tasbihLogHint": "Each dhikr's total for its day, for the last thirty days.",
+  "tasbihLogEmpty": "Nothing counted yet.",
+  "tasbihToday": "Today",
+  "tasbihYesterday": "Yesterday",
+  "tasbihDeletedDhikr": "Deleted dhikr",
+  "tasbihDragHint": "Pull a bead down, or tap",
+  "tasbihScreenHint": "Tap anywhere to count; swipe down to leave",
+  "tasbihLcdHint": "Long-press R to reset the round",
+  "settingsSectionTasbih": "Tasbih",
+  "settingsSectionTasbihHint": "Style, beads, vibration, sound",
+  "tasbihStyle": "Style",
+  "tasbihStyleMisbaha": "3D misbaha",
+  "tasbihStyleButton": "Big button",
+  "tasbihStyleLcd": "Electronic counter",
+  "tasbihStyleScreen": "Whole screen",
+  "tasbihSuggestedElderly": "Suggested for elderly mode",
+  "tasbihRender": "Bead rendering",
+  "tasbihRenderSuggested": "Suggested 3D",
+  "tasbihRenderSuggestedHint": "Shaded beads, light on every device",
+  "tasbihRenderReal": "True 3D",
+  "tasbihRenderRealHint": "Spheres in 3D space with perspective and lighting",
+  "tasbihMaterial": "Bead material",
+  "tasbihMaterialAmber": "Amber",
+  "tasbihMaterialWood": "Wood",
+  "tasbihMaterialPearl": "Pearl",
+  "tasbihHaptics": "Light vibration with each count",
+  "tasbihHapticsHint": "And a stronger one when a round completes",
+  "tasbihSound": "Bead click sound",
+  "tasbihKeepScreenOn": "Keep the screen on in the misbaha",
+  "tasbihVolumeKeys": "Count with the volume buttons",
+  "tasbihVolumeKeysHint": "While the misbaha is open, each press counts and the volume stays",
+  "tasbihSourcesTitle": "Misbaha adhkar source",
+  "tasbihOpen": "Open the misbaha",
+  "tasbihClickNote": "The bead click is synthesized within the project and released under CC0.",
+  "tasbihStageLine": "{stage}/{stages} آ· {count}/{of}",
+  "tasbihStageAnnounce": "Stage {stage} of {stages}",
+  "tasbihStagesFixed": "The target comes from the dhikr's stages",
+  "fasilStyleLabel": "Bookmark look",
+  "fasilStyleHint": "How your named bookmarks show on the page",
+  "fasilStyleTint": "Tinted verse",
+  "fasilStyleTintHint": "The verse takes the bookmark's colour; the lightest look",
+  "fasilStyleRibbon": "Fabric ribbon",
+  "fasilStyleRibbonHint": "A ribbon hangs over the page, as in a printed mushaf",
+  "fasilStyleTab": "Card tab",
+  "fasilStyleTabHint": "A card with an ornamented dome rises over the page",
+  "fasilChooserTitle": "Choose how your bookmarks look",
+  "fasilChooserHint": "You can change it any time in Settings â€؛ Mushaf",
+  "fasilPlaceLabel": "Position on the page",
+  "fasilPlaceTop": "Top edge",
+  "fasilPlaceSide": "Side edge",
+  "fasilMaterialLabel": "Cloth",
+  "fasilSilk": "Silk",
+  "fasilLinen": "Linen",
+  "fasilVelvet": "Velvet",
+  "fasilTassel": "Tassel at the ribbon's end",
+  "fasilSuggestHifz": "Memorize",
+  "fasilSuggestTilawa": "Recitation",
+  "fasilSuggestReview": "Review",
+  "fasilRename": "Rename",
+  "fasilColor": "Colour",
+  "fasilMoveHere": "Move to this page",
+  "fasilDeleted": "Bookmark deleted",
+  "fasilUndo": "Undo",
+  "fasilPreview": "Preview",
+  "fasilDeleteConfirm": "Delete the bookmark â€œ{name}â€‌?",
+  "fasilOnPage": "Bookmark {name}, page {page}",
+  "memorizeMode": "Memorize",
+  "memorizeVerses": "Memorize these verses",
+  "memorizeStart": "Memorize with hidden words",
+  "memorizeStyleTitle": "Hiding style",
+  "memorizeStyleAll": "Hide all words",
+  "memorizeStyleFirstLetter": "Show the first letter of each verse",
+  "memorizeStyleFirstWord": "Show the first word of each verse",
+  "memorizeStyleAlternate": "Hide every other word",
+  "memorizeStyleProgressive": "Hide more with each repetition",
+  "memorizeRevealVerse": "Reveal verse",
+  "memorizeRevealAll": "Reveal all",
+  "memorizeHideAll": "Hide all",
+  "memorizeRepeat": "Repeat",
+  "memorizeMastered": "Mastered",
+  "memorizeMissed": "Missed",
+  "memorizeClose": "End memorizing",
+  "memorizeHint": "Tap a word to reveal it, or long-press and drag to reveal several.",
+  "memorizeProgressiveHint": "Read the page, then tap Repeat to hide more.",
+  "memorizeLevel": "Step {level} of {total}",
+  "memorizeByVoice": "Reveal by reciting",
+  "memorizeByVoiceHint": "Words appear as you recite them aloud.",
+  "memorizeVoiceNeedsModel": "Download the tasmee model in tasmee settings to reveal words by reciting.",
+  "memorizeVoiceEdition": "Reveal by reciting works in the Hafs editions.",
+  "memorizeListening": "Listeningâ€¦",
+  "memorizeNoWords": "This edition has no word positions on this page, so verses are hidden whole and revealed verse by verse.",
+  "memorizeSomeVerses": "Some verses have no word positions in this edition, so they are hidden whole.",
+  "memorizeOutOfScope": "The chosen verses are not on this page.",
+  "settingsSectionAccessibility": "Accessibility",
+  "settingsSectionAccessibilityHint": "Reduce motion, screen reader",
+  "reduceMotionLabel": "Reduce motion",
+  "reduceMotionHint": "Follows the device by default; turn it on here to always use fewer animations and no sliding transitions",
+  "announceVerseNumberLabel": "Read the verse number with its text",
+  "announceVerseNumberHint": "With a screen reader: the surah name and verse number before the verse text",
+  "systemAccessibilitySettings": "Device accessibility settings",
+  "systemAccessibilitySettingsHint": "Text size, screen reader and reduce motion for the whole device",
+  "systemSettingsUnavailable": "Couldnâ€™t open the device settings",
+  "weeklyReportTitle": "Weekly report",
+  "weeklyReportHint": "A calm summary of your reading and memorisation over seven days",
+  "weeklyRange": "{from} â€“ {to}",
+  "weeklyThisWeek": "The last seven days",
+  "weeklyPrevious": "Previous week",
+  "weeklyNext": "Next week",
+  "weeklyNoteFresh": "A new week, a fresh start. One page is enough to begin.",
+  "weeklyNoteSome": "May your time be blessed. Every page you read is good.",
+  "weeklyMissedDays": "{n, plural, =1{{count} day without reading this week} other{{count} days without reading this week}}",
+  "@weeklyMissedDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyNoteMost": "Mashaâ€™Allah, the Quran was with you on most days this week.",
+  "weeklyDailyChart": "Minutes of reading and listening each day",
+  "weeklyDayMinutes": "{day}: {minutes} min",
+  "weeklyActiveDays": "Days with reading or dhikr",
+  "weeklyRecitations": "Recitation sessions",
+  "weeklyVersesRecited": "Verses recited",
+  "weeklyTasbih": "Tasbih count",
+  "weeklyKhatmas": "Khatmas",
+  "weeklyKhatmaProgress": "{percent}% of the khatma",
+  "weeklyKhatmaGained": "{percent}% of it read this week",
+  "weeklyEmptyBody": "Nothing was recorded on these days, and that is fine. Your reading, listening and recitation appear here automatically.",
+  "weeklyReminderToggle": "Weekly report reminder",
+  "weeklyReminderHint": "A notification on this device on the day and time you choose",
+  "weeklyReminderWhen": "Reminder day and time",
+  "weeklyReminderTitle": "Your weekly report is ready",
+  "weeklyReminderBody": "Take a calm look at your week with the Quran.",
+  "weeklyReminderChannel": "Weekly report",
+  "shareVerseVideo": "Share as video",
+  "shareVideoTitle": "Recitation video",
+  "shareVideoFrom": "From verse",
+  "shareVideoTo": "To verse",
+  "shareVideoReciter": "Reciter",
+  "shareVideoLength": "About {seconds} seconds long",
+  "shareVideoTooLong": "Longer than {max} seconds; choose fewer verses.",
+  "shareVideoWordsNote": "Each recited word lights up in turn.",
+  "shareVideoAyahNote": "No word timings for this reciter, so the whole verse lights up.",
+  "shareVideoNoTimings": "This reciter has no verse timings for this surah, so no video can be made with it.",
+  "shareVideoRiwaya": "Videos are available for the Hafs riwaya only for now.",
+  "shareVideoMake": "Make the video",
+  "shareVideoAudio": "Downloading the recitationâ€¦",
+  "shareVideoRendering": "Making the videoâ€¦ {percent}%",
+  "shareVideoSaving": "Saving the videoâ€¦",
+  "shareVideoReady": "The video is ready",
+  "shareVideoShare": "Share the video",
+  "shareVideoFailed": "Could not make the video",
+  "shareVideoOffline": "The recitation is not on this device and there is no connection.",
+  "shareVideoUnsupported": "Making videos is not available on this device.",
+  "reelHeading": "From the Noble Quran",
+  "reelVoice": "Recited by Sheikh {name}",
+  "reelCredit": "Recitation of Sheikh {name} آ· {source}",
+  "reelJoin": "Join now",
+  "reelVerse": "Verse {n}",
+  "reelVerses": "Verses {from} to {to}",
+  "shareAppTitle": "Share Noor Al-Tilawah",
+  "shareAppDescription": "Help spread Noor Al-Tilawah by sharing the app with others.",
+  "shareAppLink": "Share app link",
+  "downloadAndroid": "Download for Android",
+  "downloadIphone": "Download for iPhone",
+  "adhanTitle": "Adhan",
+  "adhanSettingsTitle": "Adhan settings",
+  "adhanEnabled": "Enable Adhan alerts",
+  "adhanModeTitle": "Alert type",
+  "adhanModeNotification": "Notify when prayer time begins",
+  "adhanModeFull": "Play the full Adhan",
+  "adhanAudioUnavailable": "Adhan audio files have not been bundled with the app yet",
+  "adhanVoiceTitle": "Choose the Muezzin",
+  "adhanPrayerSelection": "Prayers to receive alerts for",
+  "adhanExactPermission": "Allow exact notifications to receive alerts at prayer time",
+  "adhanPermissionDenied": "Notification permission was not granted",
+  "adhanNoLocation": "Set your location or choose a city to calculate prayer times",
+  "adhanFajr": "Fajr",
+  "adhanDhuhr": "Dhuhr",
+  "adhanAsr": "Asr",
+  "adhanMaghrib": "Maghrib",
+  "adhanIsha": "Isha"
+}

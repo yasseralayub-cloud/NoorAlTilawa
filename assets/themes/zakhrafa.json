@@ -1,0 +1,130 @@
+{
+    "id":  "zakhrafa",
+    "version":  1,
+    "name":  {
+                 "ar":  "نور التلاوة",
+                 "en":  "Noor Al-Tilawah"
+             },
+    "description":  {
+                        "ar":  "إطار مزخرف بالحبر على الورق، بألوان هوية نور التلاوة.",
+                        "en":  "An illuminated ink-on-paper frame in Noor Al-Tilawah\u0027s colours."
+                    },
+    "fonts":  {
+                  "surahHeader":  "KFGQPCAN"
+              },
+    "frame":  {
+                  "outerWidth":  30,
+                  "outerStyle":  "illuminated",
+                  "innerWidth":  1,
+                  "gap":  3,
+                  "radius":  0,
+                  "innerRadius":  0,
+                  "corner":  "illuminated"
+              },
+    "ornaments":  {
+                      "surahHeader":  "mosaic",
+                      "ayahMarker":  "rosette",
+                      "density":  "rich"
+                  },
+    "radii":  {
+                  "card":  14,
+                  "sheet":  24,
+                  "chip":  18,
+                  "surahHeader":  0
+              },
+    "opening":  "assets/themes/opening_tibyan.webp",
+    "modes":  {
+                  "light":  {
+                                "bg":  "#F7EDDE",
+                                "paper":  "#FBF6EC",
+                                "ink":  "#1E1915",
+                                "frame":  "#3A2B20",
+                                "goldText":  "#7A4A26",
+                                "border":  "#E2D3BC",
+                                "headBg":  "#3A2B20",
+                                "headFg":  "#F7EDDE",
+                                "marker":  "#8A5A32",
+                                "player":  "#2E241C",
+                                "playerFg":  "#F7EDDE",
+                                "accent":  "#FBF6EC",
+                                "accentFg":  "#7A4A26",
+                                "muted":  "#6E6254",
+                                "highlight":  "#B0855A33",
+                                "control":  "#7A4A26",
+                                "onControl":  "#FFFFFF",
+                                "artTint":  [
+                                                "#2A1F17",
+                                                "#F7EDDE"
+                                            ]
+                            },
+                  "white":  {
+                                "bg":  "#FFFFFF",
+                                "paper":  "#FFFFFF",
+                                "ink":  "#1E1915",
+                                "frame":  "#3A2B20",
+                                "goldText":  "#7A4A26",
+                                "border":  "#E6DDD0",
+                                "headBg":  "#3A2B20",
+                                "headFg":  "#F7EDDE",
+                                "marker":  "#8A5A32",
+                                "player":  "#2E241C",
+                                "playerFg":  "#F7EDDE",
+                                "accent":  "#FFFFFF",
+                                "accentFg":  "#7A4A26",
+                                "muted":  "#6E6254",
+                                "highlight":  "#B0855A33",
+                                "control":  "#7A4A26",
+                                "onControl":  "#FFFFFF",
+                                "artTint":  [
+                                                "#2A1F17",
+                                                "#F7EDDE"
+                                            ]
+                            },
+                  "night":  {
+                                "bg":  "#1A1612",
+                                "paper":  "#211C17",
+                                "ink":  "#EDE3D2",
+                                "frame":  "#3A2E24",
+                                "goldText":  "#D9BC93",
+                                "border":  "#3A3128",
+                                "headBg":  "#2E2620",
+                                "headFg":  "#EDE3D2",
+                                "marker":  "#C9A27A",
+                                "player":  "#2E2620",
+                                "playerFg":  "#EDE3D2",
+                                "accent":  "#EDE3D2",
+                                "accentFg":  "#211C17",
+                                "muted":  "#A99A87",
+                                "highlight":  "#D9BC9340",
+                                "control":  "#D9BC93",
+                                "onControl":  "#1A1612",
+                                "artTint":  [
+                                                "#16120F",
+                                                "#D9BC93"
+                                            ]
+                            },
+                  "black":  {
+                                "bg":  "#000000",
+                                "paper":  "#0A0807",
+                                "ink":  "#E6DCCB",
+                                "frame":  "#2A211A",
+                                "goldText":  "#CDAE84",
+                                "border":  "#241D17",
+                                "headBg":  "#241C16",
+                                "headFg":  "#E6DCCB",
+                                "marker":  "#A9845F",
+                                "player":  "#241C16",
+                                "playerFg":  "#E6DCCB",
+                                "accent":  "#E6DCCB",
+                                "accentFg":  "#0A0807",
+                                "muted":  "#978A79",
+                                "highlight":  "#A9845F40",
+                                "control":  "#CDAE84",
+                                "onControl":  "#000000",
+                                "artTint":  [
+                                                "#0A0807",
+                                                "#B8996F"
+                                            ]
+                            }
+              }
+}

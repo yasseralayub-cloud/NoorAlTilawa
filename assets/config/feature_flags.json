@@ -1,0 +1,20 @@
+{
+  "_comment": "Testing phase (owner's decision, 2026-10-05): every flag is on; the app is not public. A flagged feature still appears only once its data pack is installed. Turn scholarly features back off before a public release until their reviewed data exists.",
+  "tajweed": true,
+  "qiraat": true,
+  "qiraat_audio": true,
+  "tawjih": true,
+  "munasabat": true,
+  "wujuh_nazair": true,
+  "asbab_nuzul": true,
+  "stories": true,
+  "topics": true,
+  "library": true,
+  "tafsir_audio": true,
+  "translation_audio": true,
+  "english_tafsir": true,
+  "old_madina_edition": true,
+  "meaning_search": true,
+  "accounts_sync": true,
+  "tasmee_hint": true
+}

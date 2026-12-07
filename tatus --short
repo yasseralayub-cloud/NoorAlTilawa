@@ -1,0 +1,239 @@
+warning: in the working copy of '.\training-platform\app\templates\privacy.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.\training-platform\tests\test_privacy.py', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git "a/.\\training-platform\\app\\templates\\privacy.html" "b/.\\training-platform\\tests\\test_privacy.py"[m
+[1mindex f4ec240..ad52d6f 100644[m
+[1m--- "a/.\\training-platform\\app\\templates\\privacy.html"[m
+[1m+++ "b/.\\training-platform\\tests\\test_privacy.py"[m
+[36m@@ -1,342 +1,117 @@[m
+[31m-<!doctype html>[m
+[31m-{% set ar = lang == 'ar' %}[m
+[31m-{% set title = 'سياسة الخصوصية | تبيان' if ar else 'Privacy policy | Tibyan' %}[m
+[31m-{% set desc = 'كيف يتعامل تطبيق تبيان وموقعا altibyan.app وtrain.altibyan.app مع بياناتك: بلا حساب ولا إعلانات ولا تتبّع، وبياناتك على جهازك.' if ar else 'How the Tibyan app, altibyan.app and train.altibyan.app handle your data: no account, no ads, no tracking, and your data stays on your device.' %}[m
+[31m-{% set url = 'https://altibyan.app/privacy' if ar else 'https://altibyan.app/privacy/en' %}[m
+[31m-<html lang="{{ lang }}" dir="{{ dir }}">[m
+[31m-<head>[m
+[31m-  <meta charset="utf-8">[m
+[31m-  <meta name="viewport" content="width=device-width, initial-scale=1">[m
+[31m-  <title>{{ title }}</title>[m
+[31m-  <meta name="description" content="{{ desc }}">[m
+[31m-  <link rel="canonical" href="{{ url }}">[m
+[31m-  <link rel="alternate" hreflang="ar" href="https://altibyan.app/privacy">[m
+[31m-  <link rel="alternate" hreflang="en" href="https://altibyan.app/privacy/en">[m
+[31m-  <link rel="alternate" hreflang="x-default" href="https://altibyan.app/privacy">[m
+[31m-  <meta property="og:type" content="article">[m
+[31m-  <meta property="og:site_name" content="تبيان">[m
+[31m-  <meta property="og:title" content="{{ title }}">[m
+[31m-  <meta property="og:description" content="{{ desc }}">[m
+[31m-  <meta property="og:url" content="{{ url }}">[m
+[31m-  <meta property="og:image" content="https://altibyan.app/static/coming-soon-share.png?v=2">[m
+[31m-  <meta name="twitter:card" content="summary_large_image">[m
+[31m-  {% include "_launch_head.html" %}[m
+[31m-</head>[m
+[31m-<body>[m
+[31m-  <main class="launch-page privacy-page">[m
+[31m-{% include "_launch_header.html" %}[m
+[31m-      <nav class="launch-nav" aria-label="{{ 'روابط الموقع' if ar else 'Site links' }}">[m
+[31m-        <a href="/">{{ 'الصفحة الرئيسية' if ar else 'Home' }}</a>[m
+[31m-        <a href="https://train.altibyan.app/">{{ 'منصة التدريب' if ar else 'Training platform' }}</a>[m
+[31m-        <a class="language-link" href="{{ '/privacy/en' if ar else '/privacy' }}" lang="{{ 'en' if ar else 'ar' }}" hreflang="{{ 'en' if ar else 'ar' }}">{{ 'English' if ar else 'العربية' }}</a>[m
+[31m-      </nav>[m
+[31m-    </header>[m
+[31m-[m
+[31m-    <article class="policy" aria-labelledby="policy-title">[m
+[31m-      <header class="policy-head">[m
+[31m-        <p class="coming-label">{{ 'الخصوصية' if ar else 'Privacy' }}</p>[m
+[31m-        <h1 id="policy-title">{{ 'سياسة الخصوصية' if ar else 'Privacy policy' }}</h1>[m
+[31m-        <p class="policy-meta">{{ 'آخر تحديث:' if ar else 'Last updated:' }} <time datetime="{{ updated_iso }}">{{ updated_ar if ar else updated_en }}</time></p>[m
+[31m-      </header>[m
+[31m-[m
+[31m-{% if ar %}[m
+[31m-      <section class="policy-summary" aria-labelledby="summary-title">[m
+[31m-        <h2 id="summary-title">الخلاصة</h2>[m
+[31m-        <ul>[m
+[31m-          <li>تطبيق تبيان لا يحتاج إلى حساب، ولا يعرض إعلانات، ولا يحوي أدوات تحليلات أو تتبّع.</li>[m
+[31m-          <li>كل ما تصنعه في التطبيق (الإعدادات، والفواصل، والتدبّرات، والختمات، والحفظ، والتسبيح) يُحفظ على جهازك فقط.</li>[m
+[31m-          <li>التسميع يعمل على جهازك: صوتك لا يُسجَّل ولا يُرسَل إلى أي خادم.</li>[m
+[31m-          <li>لا يصلنا منك إلا ما ترسله بنفسك: بلاغ «الإبلاغ عن مشكلة»، أو تقارير الأعطال إن فعّلتها، أو بريدك في نماذج الموقع، أو تسجيلاتك في منصة التدريب.</li>[m
+[31m-          <li>لا نبيع بياناتك ولا نشاركها لأغراض تسويقية. للتواصل: <a href="mailto:info@altibyan.app">info@altibyan.app</a>.</li>[m
+[31m-        </ul>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <nav class="policy-toc" aria-label="محتويات الصفحة">[m
+[31m-        <ol>[m
+[31m-          <li><a href="#who">من نحن</a></li>[m
+[31m-          <li><a href="#device">ما يُحفظ على جهازك</a></li>[m
+[31m-          <li><a href="#backup">النسخ الاحتياطي</a></li>[m
+[31m-          <li><a href="#mic">الميكروفون والتسميع</a></li>[m
+[31m-          <li><a href="#net">الاتصال بالإنترنت والتحميلات</a></li>[m
+[31m-          <li><a href="#crash">تقارير الأعطال</a></li>[m
+[31m-          <li><a href="#report">الإبلاغ عن مشكلة</a></li>[m
+[31m-          <li><a href="#perms">الإشعارات والأذونات الأخرى</a></li>[m
+[31m-          <li><a href="#site">موقع altibyan.app</a></li>[m
+[31m-          <li><a href="#train">منصة التدريب train.altibyan.app</a></li>[m
+[31m-          <li><a href="#share">المشاركة مع الغير</a></li>[m
+[31m-          <li><a href="#rights">حقوقك</a></li>[m
+[31m-          <li><a href="#children">الأطفال</a></li>[m
+[31m-          <li><a href="#changes">تغييرات هذه السياسة</a></li>[m
+[31m-          <li><a href="#contact">التواصل</a></li>[m
+[31m-        </ol>[m
+[31m-      </nav>[m
+[31m-[m
+[31m-      <section id="who">[m
+[31m-        <h2>١. من نحن</h2>[m
+[31m-        <p>«تبيان» مشروع غير ربحي لخدمة القرآن الكريم، يشمل تطبيق تبيان، وموقع <span dir="ltr">altibyan.app</span>، ومنصة تدريب نموذج التسميع <span dir="ltr">train.altibyan.app</span>. المسؤول عن البيانات الموصوفة هنا هو صاحب المشروع (تبيان)، ويمكن التواصل معه على <a href="mailto:info@altibyan.app">info@altibyan.app</a>.</p>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="device">[m
+[31m-        <h2>٢. ما يُحفظ على جهازك</h2>[m
+[31m-        <p>يعمل التطبيق دون حساب. ما يلي يُحفظ على جهازك وحده، ولا يُرسَل إلينا:</p>[m
+[31m-        <ul>[m
+[31m-          <li>إعداداتك: اللغة، والمظهر، والمصحف والرواية، والقارئ وإعدادات المشغّل، وما يظهر تحت الآية.</li>[m
+[31m-          <li>موضع القراءة، والفواصل والعلامات.</li>[m
+[31m-          <li>ملاحظات التدبّر.</li>[m
+[31m-          <li>الختمات وسجلّها وتذكيراتها، وتقارير القراءة والاستماع.</li>[m
+[31m-          <li>تقدّم الحفظ والمراجعة، ونتائج التسميع نصًّا فقط (الآيات والكلمات والأخطاء)، دون أي صوت.</li>[m
+[31m-          <li>عدّادات المسبحة والأذكار التي تضيفها.</li>[m
+[31m-          <li>سجلّ البحث.</li>[m
+[31m-          <li>ما تحمّله من صفحات المصاحف والتلاوات والتفاسير ونماذج التسميع.</li>[m
+[31m-        </ul>[m
+[31m-        <p>تُحذف هذه البيانات بحذف التطبيق أو بمسح بياناته من إعدادات الجهاز.</p>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="backup">[m
+[31m-        <h2>٣. النسخ الاحتياطي</h2>[m
+[31m-        <ul>[m
+[31m-          <li><strong>النسخة اليدوية:</strong> من الإعدادات يمكنك تصدير ملف واحد فيه بياناتك وإعداداتك، تحفظه أو تشاركه بنفسك عبر قائمة المشاركة في جهازك. لا يمرّ الملف بخوادمنا.</li>[m
+[31m-          <li><strong>أندرويد:</strong> إن كان النسخ الاحتياطي التلقائي من Google مفعّلًا في جهازك، فإنه يشمل قاعدة بياناتك وإعداداتك فقط، ولا يشمل المحتوى الذي يمكن تحميله من جديد. هذا النسخ تديره Google وفق إعدادات حسابك.</li>[m
+[31m-          <li><strong>آيفون وآيباد وماك:</strong> يدخل في نسخة iCloud أو نسخة الجهاز قاعدةُ بياناتك وإعداداتك، أما المصاحف والتلاوات ونماذج التسميع فمستثناة لأنها تُحمَّل من جديد.</li>[m
+[31m-          <li><strong>المزامنة (اختيارية، مطفأة افتراضيًا):</strong> إن فعّلتها، تُحفظ نسخة من فواصلك وختماتك وتقدمها والمسبحة وسجل الحفظ وبعض إعدادات المظهر والقارئ في حسابك أنت: iCloud على أجهزة Apple، أو مجلد التطبيق الخاص في Google Drive على أندرويد. لا تمرّ بخوادمنا، ولا حساب لك عندنا، ولا يستطيع تبيان الوصول إليها. ويمكنك من الإعدادات إيقافها وحذف بياناتها من السحابة.</li>[m
+[31m-        </ul>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="mic">[m
+[31m-        <h2>٤. الميكروفون والتسميع</h2>[m
+[31m-        <p>يطلب التطبيق إذن الميكروفون فقط عند استخدام «التسميع». يُحوَّل صوتك إلى نص على جهازك بنموذج التعرّف الذي حمّلته، ولا يُحفظ الصوت في ملف ولا يُرسل إلى أي خادم. ما يبقى هو نتيجة التسميع نصًّا على جهازك. يمكنك سحب الإذن في أي وقت من إعدادات الجهاز.</p>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="net">[m
+[31m-        <h2>٥. الاتصال بالإنترنت والتحميلات</h2>[m
+[31m-        <p>يتصل التطبيق بالإنترنت لتحميل المحتوى عند طلبك أو عند تفعيلك التحديث التلقائي: صفحات المصاحف، والتلاوات، وملفات التوقيت، ونماذج التسميع، وحِزم المحتوى. تأتي هذه الملفات من خادم المشروع (<span dir="ltr">tibyan.ahmedhelal.dev</span>) ومن مصادرها الأصلية، مثل <span dir="ltr">mp3quran.net</span> وGitHub وملفات Quran.com.</p>[m
+[31m-        <p>كأي اتصال بالإنترنت، يرى الخادم الذي يرسل الملف عنوان IP الخاص بجهازك. لا نستخدمه لتتبّعك، ولا نربطه بأي هوية، ولا يرسل التطبيق معرّفًا للجهاز أو الحساب مع هذه الطلبات.</p>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="crash">[m
+[31m-        <h2>٦. تقارير الأعطال (اختيارية)</h2>[m
+[31m-        <p>تقارير الأعطال <strong>مغلقة افتراضيًّا</strong>. إن فعّلتها من الإعدادات، يرسل التطبيق عند حدوث عطل تقريرًا تقنيًّا (تفاصيل الخطأ، ونسخة التطبيق، ونوع الجهاز ونظامه) عبر خدمة Sentry. أُعدّ التطبيق بحيث لا يرسل بيانات شخصية: لا هوية مستخدم، ولا لقطات شاشة، ولا سجلّ تنقّل، ولا بيانات طلبات. يمكنك إيقافها في أي وقت فيتوقف الإرسال فورًا.</p>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="report">[m
+[31m-        <h2>٧. «الإبلاغ عن مشكلة»</h2>[m
+[31m-        <p>إذا أرسلت بلاغًا أو اقتراحًا من داخل التطبيق، يصل إلى <span dir="ltr">altibyan.app</span>: نوع البلاغ، ووصفك، ورقم هاتفك وبريدك إن كتبتهما (اختياريان)، ونسخة التطبيق، ونوع النظام ونسخته. يُعرض لك ذلك قبل الإرسال.</p>[m
+[31m-        <ul>[m
+[31m-          <li>نستخدمه فقط لفهم المشكلة والرد عليك.</li>[m
+[31m-          <li>إن تعذّر الإرسال (مثلًا دون إنترنت) يُحفظ البلاغ على جهازك ويُرسل لاحقًا، ويُحذف من الجهاز فور إرساله أو بعد ١٤ يومًا إن لم يُرسل.</li>[m
+[31m-          <li>نحفظ على الخادم بصمة مشفّرة غير قابلة للعكس لعنوان IP، لمنع الإرسال المتكرر فقط.</li>[m
+[31m-          <li>نحتفظ بالبلاغ حتى معالجته، ثم نحذفه خلال مدة أقصاها ١٢ شهرًا من استلامه. ويمكنك طلب حذفه قبل ذلك.</li>[m
+[31m-        </ul>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="perms">[m
+[31m-        <h2>٨. الإشعارات والأذونات الأخرى</h2>[m
+[31m-        <ul>[m
+[31m-          <li><strong>الإشعارات:</strong> لإظهار تقدّم التحميل، والتحكم في التلاوة أثناء التشغيل، وتذكيرات الختمة التي تضبطها. كلها تُنشأ على جهازك، ولا نرسل إشعارات من خوادمنا إلى التطبيق.</li>[m
+[31m-          <li><strong>ودجات الشاشة الرئيسية:</strong> تعرض آية اليوم والختمة والمسبحة من البيانات المحفوظة على جهازك.</li>[m
+[31m-          <li><strong>أزرار الصوت:</strong> إن فعّلت العدّ بها، تُستخدم للعدّ في المسبحة وهي مفتوحة فقط.</li>[m
+[31m-          <li><strong>الصور:</strong> عند حفظ صورة آية، يطلب التطبيق إذن الإضافة إلى معرض الصور لحفظها فقط.</li>[m
+[31m-        </ul>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="site">[m
+[31m-        <h2>٩. موقع altibyan.app</h2>[m
+[31m-        <p>نموذجا «أبلغني عند الإطلاق» و«انضم لاختبار النسخة التجريبية» يجمعان بريدك الإلكتروني، والأجهزة التي اخترتها في نموذج النسخة التجريبية، ولغة الصفحة. نرسل إليك رسالة تأكيد، ويصل إلى فريق المشروع تنبيه بالتسجيل.</p>[m
+[31m-        <ul>[m
+[31m-          <li>نستخدم بريدك فقط لإبلاغك بالإطلاق، أو لإضافتك مختبِرًا في Google Play أو TestFlight من Apple (وهذا يتطلب مشاركة بريدك معهما لهذا الغرض وحده).</li>[m
+[31m-          <li>لإلغاء الاشتراك أو حذف بريدك، راسلنا على <a href="mailto:info@altibyan.app">info@altibyan.app</a> فنحذفه.</li>[m
+[31m-          <li>يستخدم الموقع ملفات تعريف ارتباط ضرورية فقط: ملف الجلسة (للحماية من الطلبات المزوّرة)، وملف تفضيل اللغة. لا ملفات إعلانية ولا تحليلية، والخطوط مستضافة على خوادمنا.</li>[m
+[31m-          <li>تحفظ خوادمنا سجلات تقنية مؤقتة (منها عنوان IP) لأغراض الأمان وتشغيل الخدمة فقط.</li>[m
+[31m-        </ul></section>[m
+[31m-[m
+[31m-      <section id="train">[m
+[31m-        <h2>١٠. منصة التدريب train.altibyan.app</h2>[m
+[31m-        <p>المنصة مستقلة عن التطبيق، وتجمع تلاوات المتطوعين لتدريب نموذج التسميع. المشاركة فيها اختيارية، وتتطلب حسابًا.</p>[m
+[31m-        <ul>[m
+[31m-          <li><strong>ما نجمعه:</strong> بريدك الإلكتروني، وكلمة المرور مشفّرة، وسنة الميلاد فقط للتحقق من العمر، وموافقتك على الرخصة. ومع كل تسجيل: السورة والآيات والمدة، وبيانات اختيارية تحسّن التدريب (الجنس، والفئة العمرية، واللهجة، واللغة الأم، وبيئة التسجيل، والسرعة).</li>[m
+[31m-          <li><strong>من هم دون ١٨:</strong> يلزمهم موافقة ولي الأمر عند التسجيل.</li>[m
+[31m-          <li><strong>استخدام التسجيلات:</strong> يراجع متطوعون كل تسجيل، والمقبول منها يُتاح بعد معالجته لتدريب نماذج التعرّف على التلاوة برخصة <span dir="ltr">CC BY 4.0</span>، التي تسمح بإعادة الاستخدام مع ذكر النسبة. الملفات الخام تُحفظ خارج الموقع العام ولا تُتاح للتحميل العام.</li>[m
+[31m-          <li><strong>الحذف:</strong> تستطيع مسح أي تسجيل من حسابك فيُحذف فورًا، أو طلب حذف تسجيلاتك أو حسابك كله من صفحة <a href="https://train.altibyan.app/voice">«كيف نستخدم صوتك»</a>. ما أُتيح قبل الحذف يُزال من الإصدارات التالية لبيانات التدريب، لكن لا يمكن استرجاع نسخ حصل عليها آخرون من قبل.</li>[m
+[31m-          <li><strong>ملفات تعريف الارتباط:</strong> ملف الجلسة (لتسجيل الدخول والحماية من الطلبات المزوّرة) وملف تفضيل اللغة فقط. وإن فعّلت إشعارات المتصفح، نحفظ عنوان الاشتراك الذي يعطيه متصفحك لإرسالها، وتستطيع إيقافها في أي وقت.</li>[m
+[31m-          <li><strong>رسائل التواصل:</strong> ما ترسله من صفحة التواصل (الاسم والبريد والرسالة) نستخدمه للرد فقط، ونحذفه خلال ١٢ شهرًا.</li>[m
+[31m-        </ul>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="share">[m
+[31m-        <h2>١١. المشاركة مع الغير</h2>[m
+[31m-        <p>لا نبيع بياناتك، ولا نشاركها لأغراض إعلانية أو تسويقية. نستعين فقط بما يلزم لتشغيل الخدمة: مزوّد الاستضافة، ومزوّد البريد الإلكتروني لإرسال الرسائل، وSentry لتقارير الأعطال إن فعّلتها، وGoogle Play وTestFlight لإضافة المختبِرين. وقد نفصح عن بيانات إن ألزمنا القانون بذلك.</p>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="rights">[m
+[31m-        <h2>١٢. حقوقك</h2>[m
+[31m-        <p>بيانات التطبيق على جهازك وتحت تصرّفك الكامل. وبالنسبة لما وصلنا منك (بلاغ، أو بريد، أو حساب في منصة التدريب)، يمكنك أن تطلب الاطلاع عليه أو تصحيحه أو حذفه بمراسلة <a href="mailto:info@altibyan.app">info@altibyan.app</a> من البريد نفسه، وسنرد خلال ٣٠ يومًا.</p>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="children">[m
+[31m-        <h2>١٣. الأطفال</h2>[m
+[31m-        <p>التطبيق مناسب لكل الأعمار، ولا يطلب حسابًا ولا يجمع بيانات شخصية من أي مستخدم. أما منصة التدريب فتشترط موافقة ولي الأمر لمن هم دون ١٨. إن علمتَ أن طفلًا أرسل إلينا بيانات دون موافقة، راسلنا لنحذفها.</p>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="changes">[m
+[31m-        <h2>١٤. تغييرات هذه السياسة</h2>[m
+[31m-        <p>قد نحدّث هذه السياسة مع تطوّر المشروع، وسنحدّث تاريخ «آخر تحديث» أعلى الصفحة. وأي ميزة جديدة تُرسل بيانات من التطبيق (مثل مزامنة اختيارية بحساب) لن تُفعَّل قبل تحديث هذه السياسة لوصفها.</p>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="contact">[m
+[31m-        <h2>١٥. التواصل</h2>[m
+[31m-        <p>لأي سؤال أو طلب يتعلق بالخصوصية: <a href="mailto:info@altibyan.app">info@altibyan.app</a>.</p>[m
+[31m-      </section>[m
+[31m-{% else %}[m
+[31m-      <section class="policy-summary" aria-labelledby="summary-title">[m
+[31m-        <h2 id="summary-title">In short</h2>[m
+[31m-        <ul>[m
+[31m-          <li>The Tibyan app needs no account, shows no ads and contains no analytics or tracking tools.</li>[m
+[31m-          <li>Everything you make in the app (settings, bookmarks, reflections, khatmas, memorisation, tasbih) is stored on your device only.</li>[m
+[31m-          <li>Recitation checking runs on your device: your voice is never recorded or sent to any server.</li>[m
+[31m-          <li>We only receive what you send yourself: a «Report a problem» message, crash reports if you turn them on, your email in the site's forms, or your recordings on the training platform.</li>[m
+[31m-          <li>We never sell your data or share it for marketing. Contact: <a href="mailto:info@altibyan.app">info@altibyan.app</a>.</li>[m
+[31m-        </ul>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <nav class="policy-toc" aria-label="On this page">[m
+[31m-        <ol>[m
+[31m-          <li><a href="#who">Who we are</a></li>[m
+[31m-          <li><a href="#device">What stays on your device</a></li>[m
+[31m-          <li><a href="#backup">Backups</a></li>[m
+[31m-          <li><a href="#mic">Microphone and recitation checking</a></li>[m
+[31m-          <li><a href="#net">Internet use and downloads</a></li>[m
+[31m-          <li><a href="#crash">Crash reports</a></li>[m
+[31m-          <li><a href="#report">Report a problem</a></li>[m
+[31m-          <li><a href="#perms">Notifications and other permissions</a></li>[m
+[31m-          <li><a href="#site">The altibyan.app website</a></li>[m
+[31m-          <li><a href="#train">The training platform, train.altibyan.app</a></li>[m
+[31m-          <li><a href="#share">Sharing with others</a></li>[m
+[31m-          <li><a href="#rights">Your rights</a></li>[m
+[31m-          <li><a href="#children">Children</a></li>[m
+[31m-          <li><a href="#changes">Changes to this policy</a></li>[m
+[31m-          <li><a href="#contact">Contact</a></li>[m
+[31m-        </ol>[m
+[31m-      </nav>[m
+[31m-[m
+[31m-      <section id="who">[m
+[31m-        <h2>1. Who we are</h2>[m
+[31m-        <p>Tibyan is a non-profit project in service of the Holy Quran. It covers the Tibyan app, the altibyan.app website and the recitation model training platform, train.altibyan.app. The data described here is controlled by the project's owner (Tibyan), who can be reached at <a href="mailto:info@altibyan.app">info@altibyan.app</a>.</p>[m
+[31m-      </section>[m
+[31m-[m
+[31m-      <section id="device">[m
+[31m-        <h2>2. What stays on your device</h2>[m
+[31m-        <p>The app works without an account. The following is stored on your device only and is never sent to us:</p>[m
+[31m-        <ul>[m
+[31m-          <li>Your settings: language, appearance, mushaf and riwaya, reciter and player settings, what shows under the verse.</li>[m
+[31m-          <li>Your reading position, bookmarks and marks.</li>[m
+[31m-          <li>Your reflection 

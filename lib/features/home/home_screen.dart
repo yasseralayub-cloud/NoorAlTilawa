@@ -1,0 +1,1271 @@
+import 'package:flutter_svg/flutter_svg.dart';
+
+import 'dart:async';
+import 'dart:math' as math;
+
+import '../prayer/presentation/next_prayer_banner.dart';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/db/content_database.dart' show SurahRow;
+import '../../core/theme/app_theme.dart';
+import '../../core/theme/interface_style.dart';
+import '../../core/theme/ornaments.dart';
+import '../../core/ui/look_kit.dart';
+import '../../core/ui/surah_name.dart';
+import '../../l10n/app_localizations.dart';
+import '../hifz/hifz_providers.dart';
+import '../khatma/domain/khatmah.dart' show EntryPoint;
+import '../khatma/khatma_providers.dart';
+import '../tasbih/presentation/tasbih_screen.dart'
+    show tasbihIcon, tasbihLocation;
+import '../tasbih/tasbih_providers.dart' show tasbihTodayProvider;
+import '../mushaf/mushaf_providers.dart';
+import '../mushaf/presentation/mushaf_screen.dart';
+import '../mushaf/presentation/widgets/illuminated_frame.dart';
+import '../tasmee/presentation/tasmee_setup_screen.dart' show showTasmeeSetup;
+import 'whats_new.dart';
+import '../../core/ui/responsive.dart';
+
+/// How much larger the home's cards and buttons draw on a tablet or a
+/// desktop window, so the extra room is used rather than left empty.
+double _scale(BuildContext context) => context.isExpanded ? 1.3 : 1.0;
+
+/// A section of the home: its icon, name, a short note and where it goes.
+typedef _Section = ({
+  IconData icon,
+  String label,
+  String note,
+  VoidCallback onTap,
+});
+
+class HomeScreen extends ConsumerWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    maybeShowWhatsNew(context, ref);
+    if (context.tokens.elderly) return const _ElderlyHome();
+    final l = AppLocalizations.of(context);
+    final digits = NumberFormatter(Localizations.localeOf(context));
+    final position = ref.watch(readingPositionProvider).value;
+    final surahs = ref.watch(surahsProvider).value;
+    final surah = position == null || surahs == null ? 1 : position.surah;
+    final ayah = position?.ayah ?? 1;
+    final khatma = ref.watch(khatmaStatusProvider).value;
+    final portion = khatma?.todayPortion;
+    final due = dueToday(
+      ref.watch(srsItemsProvider).value ?? const [],
+      DateTime.now(),
+    ).length;
+    final tasbihToday = ref.watch(tasbihTodayProvider);
+
+    final sections = <_Section>[
+      (
+        icon: Icons.menu_book_outlined,
+        label: l.sectionMushaf,
+        note: l.mushafOpen,
+        onTap: () => context.go('/mushaf?entry=home'),
+      ),
+      (
+        icon: Icons.headphones_outlined,
+        label: l.sectionListen,
+        note: l.openLabel,
+        onTap: () => context.push('/mushaf/audio'),
+      ),
+      (
+        icon: Icons.auto_stories_outlined,
+        label: l.sectionTafsir,
+        note: l.openLabel,
+        onTap: () => context.push('/mushaf/tafsir?s=$surah&a=$ayah'),
+      ),
+      (
+        icon: Icons.search,
+        label: l.sectionSearch,
+        note: l.openLabel,
+        onTap: () => context.go('/search'),
+      ),
+      (
+        icon: Icons.mosque_outlined,
+        label: l.sectionPrayer,
+        note: l.openLabel,
+        onTap: () => context.push('/prayer-times'),
+      ),
+      (
+        icon: Icons.explore_outlined,
+        label: Localizations.localeOf(context).languageCode == 'ar'
+            ? 'القبلة'
+            : 'Qibla',
+        note: l.openLabel,
+        onTap: () => context.push('/qibla'),
+      ),
+      (
+        icon: Icons.campaign_outlined,
+        label: l.adhanTitle,
+        note: l.openLabel,
+        onTap: () => context.push('/adhan'),
+      ),
+      (
+        icon: Icons.menu_book_rounded,
+        label: Localizations.localeOf(context).languageCode == 'ar'
+            ? 'أذكار'
+            : 'Adhkar',
+        note: l.openLabel,
+        onTap: () => context.push('/adhkar'),
+      ),
+      (
+        icon: Icons.auto_stories_rounded,
+        label: l.sectionHadith,
+        note: l.openLabel,
+        onTap: () => context.push('/hadith'),
+      ),
+      (
+        icon: Icons.flag_outlined,
+        label: l.sectionKhatma,
+        note: portion != null
+            ? l.khatmaTilePages(digits(portion.pages))
+            : khatma != null
+            ? l.khatmaTodayDone
+            : l.khatmaTileStart,
+        onTap: () => context.push('/khatma'),
+      ),
+      (
+        icon: Icons.task_alt_outlined,
+        label: l.sectionHifz,
+        note: due > 0 ? '${l.hifzToday} ${digits(due)}' : l.hifzTileNote,
+        onTap: () => context.push('/hifz'),
+      ),
+      (
+        icon: tasbihIcon,
+        label: l.sectionTasbih,
+        note: tasbihToday > 0
+            ? l.tasbihTileToday(digits(tasbihToday))
+            : l.tasbihTileStart,
+        onTap: () => context.push(tasbihLocation),
+      ),
+      (
+        icon: Icons.graphic_eq,
+        label: l.tasmeeTitle,
+        note: l.tasmeeSelectRange,
+        onTap: () => showTasmeeSetup(context),
+      ),
+    ];
+
+    final hero = _ContinueCard(
+      surahRow: position == null || surahs == null
+          ? null
+          : surahs[position.surah - 1],
+      detail: position == null || surahs == null
+          ? null
+          : l.continueReadingAt(
+              surahName(context, surahs[position.surah - 1]),
+              digits(position.ayah),
+              digits(position.page),
+            ),
+      onOpen: () => context.go('/mushaf?entry=home'),
+    );
+    final today = khatma != null && portion != null
+        ? _TodayCard(
+            title: l.homeTodayTitle,
+            detail:
+                '${l.khatmaToday}: ${l.khatmaPagesRange(digits(portion.range.from), digits(portion.range.to))}',
+            done:
+                1 -
+                portion.pages /
+                    (portion.range.to - portion.range.from + 1).clamp(1, 604),
+            percent: digits(
+              ((1 -
+                          portion.pages /
+                              (portion.range.to - portion.range.from + 1).clamp(
+                                1,
+                                604,
+                              )) *
+                      100)
+                  .round()
+                  .clamp(0, 100),
+            ),
+            onTap: () async => context.go(
+              await ref
+                  .read(khatmaServiceProvider)
+                  .routeFor(
+                    Uri(
+                      queryParameters: {
+                        'page': '${portion.range.from}',
+                        'edition': khatma.edition.name,
+                      },
+                    ),
+                    entry: EntryPoint.home,
+                  ),
+            ),
+          )
+        : null;
+    final journey = _JourneyCard(progress: ref.watch(journeyProvider));
+
+    return LookScaffold(
+      maxWidth: double.infinity,
+      selected: RailItem.home,
+      hero: true,
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // A laptop or tablet: the reading cards and the sections side
+            // by side, so the window is used instead of a lone column.
+            final twoColumns = box.maxWidth >= 760;
+            final grid = _SectionsGrid(
+              sections: sections,
+              columns: twoColumns ? 4 : 4,
+            );
+            if (twoColumns) {
+              return Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: ContentWidth.full,
+                  ),
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(32, 16, 32, 32),
+                    children: [
+                      const _TopBar(),
+                      const SizedBox(height: 16),
+                      const NextPrayerBanner(),
+                      const SizedBox(height: 16),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            flex: 5,
+                            child: Column(
+                              children: [
+                                hero,
+                                if (today != null) ...[
+                                  const SizedBox(height: 16),
+                                  today,
+                                ],
+                                const SizedBox(height: 16),
+                                journey,
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 32),
+                          Expanded(flex: 6, child: grid),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }
+            return Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: 600, // the tiles grid is tuned to this width
+                ),
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+                  children: [
+                    const _TopBar(),
+                    const SizedBox(height: 12),
+                    const NextPrayerBanner(),
+                    const SizedBox(height: 16),
+                    hero,
+                    if (today != null) ...[const SizedBox(height: 16), today],
+                    const SizedBox(height: 16),
+                    journey,
+                    const SizedBox(height: 24),
+                    grid,
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// The brand and the search and settings buttons.
+class _TopBar extends StatelessWidget {
+  const _TopBar();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final look = context.look;
+    final wide = isWide(context);
+    final Widget brand = switch (look.style) {
+      InterfaceStyle.makhtuta => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+        decoration: BoxDecoration(
+          color: look.frame,
+          borderRadius: BorderRadius.circular(28),
+          border: Border.all(color: look.gold, width: 1.2),
+        ),
+        child: TibyanWordmark(color: look.onFrame, height: 40),
+      ),
+      InterfaceStyle.handasi => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ExcludeSemantics(
+            child: SizedBox.square(
+              dimension: 28,
+              child: CustomPaint(
+                painter: StarPainter(look.accent, look.accent),
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          TibyanWordmark(color: look.ink, height: 42),
+        ],
+      ),
+      InterfaceStyle.layli => TibyanWordmark(color: look.goldText, height: 46),
+    };
+    return SizedBox(
+      height: 60,
+      child: Row(
+        children: [
+          if (wide)
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text(
+                  l.appTagline,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: lookTitleStyle(context, size: 22 * _scale(context)),
+                ),
+              ),
+            )
+          else
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: brand,
+                ),
+              ),
+            ),
+          IconButton(
+            tooltip: l.sectionSearch,
+            onPressed: () => context.go('/search'),
+            icon: Icon(Icons.search, color: look.ink),
+          ),
+          IconButton(
+            tooltip: l.openSettings,
+            onPressed: () => context.go('/settings'),
+            icon: Icon(Icons.tune, color: look.ink),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The ط·آ·ط¢آ¢ط·آ¢ط¢آ«continue readingط·آ·ط¢آ¢ط·آ¢ط¢آ» card: an illuminated panel in ط·آ·ط¢آ¢ط·آ¢ط¢آ«ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ®ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¸ط·آ«أ¢â‚¬آ ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ·ط·آ¢ط¢آ©ط·آ·ط¢آ¢ط·آ¢ط¢آ», a
+/// pointed arch in ط·آ·ط¢آ¢ط·آ¢ط¢آ«ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط·إ’ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط¢آ ط·آ·ط¢آ·ط·آ¢ط¢آ¯ط·آ·ط¢آ·ط·آ¢ط¢آ³ط·آ·ط¢آ¸ط·آ¸ط¢آ¹ط·آ·ط¢آ¢ط·آ¢ط¢آ» and ط·آ·ط¢آ¢ط·آ¢ط¢آ«ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬أ¢â‚¬ع†ط·آ·ط¢آ¸ط·آ¸ط¢آ¹ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬أ¢â‚¬ع†ط·آ·ط¢آ¸ط·آ¸ط¢آ¹ ط·آ·ط¢آ·ط·آ¢ط¢آ°ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط·إ’ط·آ·ط¢آ·ط·آ¢ط¢آ¨ط·آ·ط¢آ¸ط·آ¸ط¢آ¹ط·آ·ط¢آ¢ط·آ¢ط¢آ».
+class _ContinueCard extends StatelessWidget {
+  const _ContinueCard({
+    required this.surahRow,
+    required this.detail,
+    required this.onOpen,
+  });
+
+  final SurahRow? surahRow;
+  final String? detail;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final look = context.look;
+    return Semantics(
+      container: true,
+      label: [AppLocalizations.of(context).continueReading, ?detail].join('. '),
+      child: switch (look.style) {
+        InterfaceStyle.makhtuta => _panel(context),
+        _ => _arch(context),
+      },
+    );
+  }
+
+  Widget _text(
+    BuildContext context,
+    Color ink,
+    Color sub, {
+    bool center = false,
+  }) {
+    final l = AppLocalizations.of(context);
+    final look = context.look;
+    final s = surahRow;
+    final k = _scale(context);
+    return ExcludeSemantics(
+      child: Column(
+        crossAxisAlignment: center
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            l.homeContinueHint,
+            style: TextStyle(fontSize: 13 * k, color: sub),
+          ),
+          if (s != null)
+            SurahNameText(
+              surah: s.id,
+              name: s.nameAr,
+              size: (look.elderly ? 50 : 44) * k,
+              color: ink,
+              height: 1.7,
+            ),
+          if (detail != null)
+            Text(
+              detail!,
+              textAlign: center ? TextAlign.center : TextAlign.start,
+              style: TextStyle(
+                fontSize: 14 * k,
+                fontWeight: FontWeight.w500,
+                color: sub,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _button(BuildContext context, Color bg, Color fg, double radius) {
+    final l = AppLocalizations.of(context);
+    final k = _scale(context);
+    return FilledButton(
+      onPressed: onOpen,
+      style: FilledButton.styleFrom(
+        backgroundColor: bg,
+        foregroundColor: fg,
+        minimumSize: Size(160 * k, context.look.target * k),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radius),
+        ),
+        textStyle: Theme.of(context).textTheme.labelLarge
+            ?.copyWith(fontSize: 15 * k, fontWeight: FontWeight.w600),
+      ),
+      child: Text(l.continueReading),
+    );
+  }
+
+  Widget _panel(BuildContext context) {
+    final look = context.look;
+    return Container(
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        color: look.frame,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Container(
+        decoration: BoxDecoration(
+          color: look.surface,
+          border: Border.all(color: look.gold, width: 1.4),
+          borderRadius: BorderRadius.circular(3),
+        ),
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+        child: Column(
+          children: [
+            const ExcludeSemantics(child: TazhibBand()),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(child: _text(context, look.ink, look.sub)),
+                if (surahRow != null)
+                  ExcludeSemantics(
+                    child: StarBadge(
+                      text: NumberFormatter(Localizations.localeOf(context))(
+                        surahRow!.id,
+                      ),
+                      fill: look.gold.withValues(alpha: .14),
+                      line: look.gold,
+                      textColor: look.accent,
+                      size: 84,
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              child: _button(context, look.control, look.onControl, 4),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _arch(BuildContext context) {
+    final look = context.look;
+    // ط·آ·ط¢آ¢ط·آ¢ط¢آ«ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط·إ’ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط¢آ ط·آ·ط¢آ·ط·آ¢ط¢آ¯ط·آ·ط¢آ·ط·آ¢ط¢آ³ط·آ·ط¢آ¸ط·آ¸ط¢آ¹ط·آ·ط¢آ¢ط·آ¢ط¢آ»: the arch in teal with a star lattice; ط·آ·ط¢آ¢ط·آ¢ط¢آ«ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬أ¢â‚¬ع†ط·آ·ط¢آ¸ط·آ¸ط¢آ¹ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬أ¢â‚¬ع†ط·آ·ط¢آ¸ط·آ¸ط¢آ¹ ط·آ·ط¢آ·ط·آ¢ط¢آ°ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط·إ’ط·آ·ط¢آ·ط·آ¢ط¢آ¨ط·آ·ط¢آ¸ط·آ¸ط¢آ¹ط·آ·ط¢آ¢ط·آ¢ط¢آ»: a night
+    // sky in blue and gold.
+    final layli = look.isLayli;
+    final List<Color> sky = layli
+        ? (look.night
+              ? [const Color(0xFF1B2D50), look.surface]
+              : [look.frame, Color.lerp(look.frame, Colors.white, .12)!])
+        : (look.night
+              ? [const Color(0xFF17403E), look.surface]
+              : [look.accent, Color.lerp(look.accent, Colors.black, .25)!]);
+    final rim = layli
+        ? (look.night ? look.gold : look.onFrame)
+        : (look.night ? look.accent : look.gold.withValues(alpha: .9));
+    final ink = layli ? const Color(0xFFF3E2B4) : const Color(0xFFFFFCF6);
+    final sub = layli ? const Color(0xFFD3D8E3) : const Color(0xFFDCEBE8);
+    final buttonBg = layli
+        ? (look.night ? look.gold : look.onFrame)
+        : (look.night ? look.accent : const Color(0xFFFFFCF6));
+    final buttonFg = layli ? look.frame : (look.night ? look.bg : look.accent);
+    final k = _scale(context);
+    return SizedBox(
+      height: (look.elderly ? 340 : 300) * k,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: ExcludeSemantics(
+              child: ClipPath(
+                clipper: const ArchClipper(spring: .34),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: sky,
+                    ),
+                  ),
+                  child: Opacity(
+                    opacity: .075,
+                    child: SvgPicture.asset(
+                      'assets/ornaments/home_arch_pattern.svg',
+                      fit: BoxFit.cover,
+                      alignment: Alignment.center,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: ExcludeSemantics(
+              child: CustomPaint(
+                painter: ArchBorder(rim, spring: .34, inset: 7),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(20, 76 * k, 20, 20 * k),
+              child: Column(
+                children: [
+                  _text(context, ink, sub, center: true),
+                  const Spacer(),
+                  _button(context, buttonBg, buttonFg, layli ? 24 : 12),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// ط·آ·ط¢آ¢ط·آ¢ط¢آ«ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ­ط·آ·ط¢آ¸ط·آ¸ط¢آ¾ط·آ·ط¢آ¸ط·آ«أ¢â‚¬آ ط·آ·ط¢آ·ط·آ¢ط¢آ¸ ط·آ·ط¢آ¸ط·آ·ط¥â€™ط·آ·ط¢آ¸ط·آ¢ط¢آ¢ط·آ·ط¢آ¸ط·آ¢ط¢آ  ط·آ·ط¢آ·ط·آ¢ط¢آ¢ط·آ·ط¢آ¸ط·آ¸ط¢آ¹ط·آ·ط¢آ·ط·آ¢ط¢آ©ط·آ·ط¢آ·ط·آ¥أ¢â‚¬â„¢ ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط¢آ¦ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط¢آ ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط·إ’ط·آ·ط¢آ·ط·آ¢ط¢آ§ ط·آ·ط¢آ¸ط·آ¢ط¢آ¨ط·آ·ط¢آ¸ط·آ¢ط¢آ  ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط¢آ¦ط·آ·ط¢آ·ط·آ¹ط¢آ¾ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط¹â€کط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط¢آ ط·آ·ط¢آ·ط·آ¢ط¢آ©ط·آ·ط¢آ¢ط·آ¢ط¢آ», or how to begin.
+String journeyLine(BuildContext context, Journey p) {
+  final l = AppLocalizations.of(context);
+  final digits = NumberFormatter(Localizations.localeOf(context));
+  if (p.memorized == 0) return l.hifzJourneyEmpty;
+  return l.hifzJourneyLine(
+    p.memorized,
+    digits(p.memorized),
+    digits(p.mastered),
+  );
+}
+
+/// ط·آ·ط¢آ¢ط·آ¢ط¢آ«ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ³ط·آ·ط¢آ¸ط·آ¸ط¢آ¹ط·آ·ط¢آ·ط·آ¢ط¢آ±ط·آ·ط¢آ·ط·آ¢ط¢آ© ط·آ·ط¢آ·ط·آ¢ط¢آ§ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬أ¢â‚¬ع†ط·آ·ط¢آ·ط·آ¢ط¢آ­ط·آ·ط¢آ¸ط·آ¸ط¢آ¾ط·آ·ط¢آ·ط·آ¢ط¢آ¸ط·آ·ط¢آ¢ط·آ¢ط¢آ»: memorized and mastered verses, beside the khatma's card.
+/// A calm share, no streaks or levels.
+class _JourneyCard extends StatelessWidget {
+  const _JourneyCard({required this.progress});
+
+  final Journey progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final p = progress;
+    final digits = NumberFormatter(Localizations.localeOf(context));
+    final share = p.memorized == 0 ? 0.0 : p.mastered / p.memorized;
+    return _TodayCard(
+      title: l.hifzJourney,
+      detail: journeyLine(context, p),
+      done: share,
+      percent: digits((share * 100).round()),
+      onTap: () => context.push('/hifz?tab=progress'),
+    );
+  }
+}
+
+/// Today's khatma portion with its progress ring.
+class _TodayCard extends StatelessWidget {
+  const _TodayCard({
+    required this.title,
+    required this.detail,
+    required this.done,
+    required this.percent,
+    required this.onTap,
+  });
+
+  final String title;
+  final String detail;
+  final double done;
+  final String percent;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final look = context.look;
+    final k = _scale(context);
+    return Semantics(
+      button: true,
+      label: '$title. $detail',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Material(
+        color: look.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(look.radius),
+          side: BorderSide(color: look.line),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: EdgeInsets.all(16 * k),
+            child: Row(
+              children: [
+                SizedBox.square(
+                  dimension: 60 * k,
+                  child: CustomPaint(
+                    painter: Ring(
+                      done.clamp(0, 1),
+                      look.isHandasi ? look.accent2 : look.gold,
+                      look.ink.withValues(alpha: .1),
+                      width: 5,
+                    ),
+                    child: Center(
+                      child: Text(
+                        '$percent%',
+                        textScaler: TextScaler.noScaling,
+                        style: TextStyle(
+                          fontSize: 14 * k,
+                          fontWeight: FontWeight.w600,
+                          color: look.ink,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 14 * k),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(
+                          fontSize: 16 * k,
+                          fontWeight: FontWeight.w600,
+                          color: look.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        detail,
+                        style: TextStyle(fontSize: 13 * k, color: look.sub),
+                      ),
+                    ],
+                  ),
+                ),
+                // Mirrors itself: points left in Arabic, right in English.
+                Icon(Icons.chevron_right, color: look.sub),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The sections as medallions (ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط¢آ¦ط·آ·ط¢آ·ط·آ¢ط¢آ®ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ¸ط·آ«أ¢â‚¬آ ط·آ·ط¢آ·ط·آ¢ط¢آ·ط·آ·ط¢آ·ط·آ¢ط¢آ©), tiles (ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط·إ’ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬ط¢آ ط·آ·ط¢آ·ط·آ¢ط¢آ¯ط·آ·ط¢آ·ط·آ¢ط¢آ³ط·آ·ط¢آ¸ط·آ¸ط¢آ¹) or arches (ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬أ¢â‚¬ع†ط·آ·ط¢آ¸ط·آ¸ط¢آ¹ط·آ·ط¢آ¸ط£آ¢أ¢â€ڑآ¬أ¢â‚¬ع†ط·آ·ط¢آ¸ط·آ¸ط¢آ¹).
+class _SectionsGrid extends StatelessWidget {
+  const _SectionsGrid({required this.sections, required this.columns});
+
+  final List<_Section> sections;
+  final int columns;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 4, 12),
+          child: Semantics(
+            header: true,
+            child: Text(
+              l.homeSections,
+              style: lookTitleStyle(context, size: 20 * _scale(context)),
+            ),
+          ),
+        ),
+        // Rows of equal-width tiles, each row as tall as its tallest tile,
+        // so a label never overflows a fixed cell: not on a small phone,
+        // not in a tablet's narrow side column, not at a larger text size.
+        // Wide windows draw each section as a card; a row's cards share
+        // its height, and fewer columns are used when a tile would be
+        // narrower than its icon and label need.
+        LayoutBuilder(
+          builder: (context, box) {
+            final card = context.isExpanded;
+            final gap = card ? 16.0 : 10.0;
+            final minTile = card ? 132.0 * _scale(context) : 0.0;
+            final fit = minTile <= 0
+                ? columns
+                : ((box.maxWidth + gap) / (minTile + gap)).floor();
+            final n = fit.clamp(2, columns);
+            Widget row(int i) => Row(
+              crossAxisAlignment: card
+                  ? CrossAxisAlignment.stretch
+                  : CrossAxisAlignment.start,
+              children: [
+                for (var j = i; j < i + n; j++) ...[
+                  if (j > i) SizedBox(width: gap),
+                  Expanded(
+                    child: j < sections.length
+                        ? _SectionTile(sections[j])
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ],
+            );
+            return Column(
+              children: [
+                for (var i = 0; i < sections.length; i += n) ...[
+                  if (i > 0) SizedBox(height: card ? 16 : 12),
+                  card ? IntrinsicHeight(child: row(i)) : row(i),
+                ],
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _SectionTile extends StatelessWidget {
+  const _SectionTile(this.s);
+
+  final _Section s;
+
+  @override
+  Widget build(BuildContext context) {
+    final look = context.look;
+    final card = context.isExpanded;
+    final k = _scale(context);
+    final glyph = 24 * k;
+    final isQibla = s.icon == Icons.explore_outlined;
+    final Widget icon = switch (look.style) {
+      InterfaceStyle.makhtuta => SizedBox.square(
+        dimension: 62 * k,
+        child: CustomPaint(
+          painter: StarPainter(look.surface, look.gold),
+          child: isQibla
+              ? _CompassMark(size: glyph, color: look.accent, gold: look.gold)
+              : Icon(s.icon, color: look.accent, size: glyph),
+        ),
+      ),
+      InterfaceStyle.handasi => Container(
+        width: 62 * k,
+        height: 62 * k,
+        decoration: BoxDecoration(
+          color: look.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: look.line),
+        ),
+        child: CustomPaint(
+          painter: StarPainter(
+            look.accent.withValues(alpha: .10),
+            Colors.transparent,
+          ),
+          child: isQibla
+              ? _CompassMark(size: glyph, color: look.accent, gold: look.gold)
+              : Icon(s.icon, color: look.accent, size: glyph),
+        ),
+      ),
+      InterfaceStyle.layli => SizedBox(
+        width: 64 * k,
+        height: 78 * k,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: ClipPath(
+                clipper: const ArchClipper(spring: .5),
+                child: ColoredBox(color: look.surface),
+              ),
+            ),
+            Positioned.fill(
+              child: CustomPaint(
+                painter: ArchBorder(
+                  look.gold.withValues(alpha: .8),
+                  spring: .5,
+                  inset: 4,
+                ),
+              ),
+            ),
+            Positioned.fill(
+              top: 20 * k,
+              child: isQibla
+                  ? _CompassMark(
+                      size: glyph,
+                      color: look.goldText,
+                      gold: look.gold,
+                    )
+                  : Icon(s.icon, color: look.goldText, size: glyph),
+            ),
+          ],
+        ),
+      ),
+    };
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: card
+          ? MainAxisAlignment.center
+          : MainAxisAlignment.start,
+      children: [
+        icon,
+        SizedBox(height: 8 * k),
+        Text(
+          s.label,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 13 * k,
+            fontWeight: FontWeight.w600,
+            color: look.ink,
+          ),
+        ),
+        Text(
+          s.note,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 11 * k, color: look.sub),
+        ),
+      ],
+    );
+    return Semantics(
+      button: true,
+      label: '${s.label}. ${s.note}',
+      excludeSemantics: true,
+      onTap: s.onTap,
+      child: card
+          // A wide window: a bordered card, the whole of it a target.
+          ? Material(
+              color: look.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(look.radius),
+                side: BorderSide(color: look.line),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: s.onTap,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 16,
+                  ),
+                  child: Center(child: content),
+                ),
+              ),
+            )
+          : InkWell(
+              onTap: s.onTap,
+              borderRadius: BorderRadius.circular(look.radius),
+              child: content,
+            ),
+    );
+  }
+}
+
+class _CompassMark extends StatelessWidget {
+  const _CompassMark({
+    required this.size,
+    required this.color,
+    required this.gold,
+  });
+
+  final double size;
+  final Color color;
+  final Color gold;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: CustomPaint(painter: _CompassPainter(color, gold)),
+  );
+}
+
+class _CompassPainter extends CustomPainter {
+  const _CompassPainter(this.color, this.gold);
+  final Color color;
+  final Color gold;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final center = Offset(w / 2, h / 2);
+    final radius = (w < h ? w : h) * .42;
+
+    final ring = Paint()
+      ..color = gold
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = (w * .055).clamp(1.0, 2.0);
+    final innerRing = Paint()
+      ..color = color.withValues(alpha: .45)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = (w * .025).clamp(.8, 1.2);
+
+    canvas.drawCircle(center, radius, ring);
+    canvas.drawCircle(center, radius * .84, innerRing);
+
+    final ticks = Paint()
+      ..color = gold
+      ..strokeWidth = (w * .045).clamp(1.0, 1.6)
+      ..strokeCap = StrokeCap.round;
+
+    for (var i = 0; i < 8; i++) {
+      final angle = i * 3.141592653589793 / 4;
+      final outer = Offset(
+        center.dx + radius * .94 * math.cos(angle),
+        center.dy + radius * .94 * math.sin(angle),
+      );
+      final inner = Offset(
+        center.dx + radius * (i.isEven ? .76 : .84) * math.cos(angle),
+        center.dy + radius * (i.isEven ? .76 : .84) * math.sin(angle),
+      );
+      canvas.drawLine(inner, outer, ticks);
+    }
+
+    final north = Path()
+      ..moveTo(center.dx, center.dy - radius * .72)
+      ..lineTo(center.dx + radius * .13, center.dy)
+      ..lineTo(center.dx, center.dy - radius * .08)
+      ..lineTo(center.dx - radius * .13, center.dy)
+      ..close();
+    final south = Path()
+      ..moveTo(center.dx - radius * .13, center.dy)
+      ..lineTo(center.dx, center.dy + radius * .72)
+      ..lineTo(center.dx + radius * .13, center.dy)
+      ..lineTo(center.dx, center.dy + radius * .08)
+      ..close();
+
+    canvas.drawPath(north, Paint()..color = gold);
+    canvas.drawPath(south, Paint()..color = color);
+    canvas.drawCircle(center, radius * .075, Paint()..color = gold);
+  }
+  @override
+  bool shouldRepaint(covariant _CompassPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.gold != gold;
+}
+
+/// Elderly mode's home: only the main tasks, as large labelled buttons,
+/// and settings (with its name) to leave the mode.
+class _ElderlyHome extends ConsumerWidget {
+  const _ElderlyHome();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final look = context.look;
+    final digits = NumberFormatter(Localizations.localeOf(context));
+    final position = ref.watch(readingPositionProvider).value;
+    final surahs = ref.watch(surahsProvider).value;
+    final khatma = ref.watch(khatmaStatusProvider).value;
+    final portion = khatma?.todayPortion;
+    return LookScaffold(
+      maxWidth: double.infinity,
+      selected: RailItem.home,
+      hero: true,
+      body: SafeArea(
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: ContentWidth.text),
+            child: ListView(
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 20, 32),
+              children: [
+                // Wraps the settings button under the wordmark when a small
+                // phone at a large text size has no room for both.
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 12,
+                  runSpacing: 8,
+                  children: [
+                    TibyanWordmark(
+                      color: look.isLayli ? look.goldText : look.ink,
+                      height: 52,
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => context.go('/settings'),
+                      icon: const Icon(Icons.tune),
+                      label: Text(l.settingsTitle),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+                const NextPrayerBanner(),
+                const SizedBox(height: 16),
+                _BigAction(
+                  icon: Icons.explore_outlined,
+                  label: Localizations.localeOf(context).languageCode == 'ar'
+                      ? 'القبلة'
+                      : 'Qibla',
+                  detail: l.openLabel,
+                  compass: true,
+                  onTap: () => context.push('/qibla'),
+                ),
+                const SizedBox(height: 16),
+                _BigAction(
+                  icon: Icons.campaign_outlined,
+                  label: l.adhanTitle,
+                  detail: l.openLabel,
+                  onTap: () => context.push('/adhan'),
+                ),
+                const SizedBox(height: 16),
+                _BigAction(
+                  icon: Icons.menu_book,
+                  label: l.continueReading,
+                  detail: position == null || surahs == null
+                      ? null
+                      : l.continueReadingAt(
+                          surahName(context, surahs[position.surah - 1]),
+                          digits(position.ayah),
+                          digits(position.page),
+                        ),
+                  primary: true,
+                  onTap: () => context.go('/mushaf?entry=home'),
+                ),
+                // The khatma's portion for today (plan 6: elderly mode's
+                // home has its own card): a tap opens the portion.
+                if (khatma != null && !khatma.complete) ...[
+                  const SizedBox(height: 16),
+                  _BigAction(
+                    icon: Icons.auto_stories_outlined,
+                    label: l.homeTodayTitle,
+                    detail: portion != null
+                        ? '${l.khatmaToday}: ${l.khatmaPagesRange(digits(portion.range.from), digits(portion.range.to))}'
+                        : l.khatmaTodayDone,
+                    onTap: () async {
+                      if (portion == null) {
+                        unawaited(context.push('/khatma'));
+                        return;
+                      }
+                      final route = await ref
+                          .read(khatmaServiceProvider)
+                          .routeFor(
+                            Uri(
+                              scheme: 'tibyan',
+                              host: 'khatmah',
+                              path: '/${khatma.khatmah.uuid}/continue',
+                            ),
+                            entry: EntryPoint.home,
+                          );
+                      if (context.mounted) context.go(route);
+                    },
+                  ),
+                ],
+                _BigAction(
+                  icon: Icons.menu_book_rounded,
+                  label: Localizations.localeOf(context).languageCode == 'ar'
+                      ? 'أذكار'
+                      : 'Adhkar',
+                  onTap: () => context.push('/adhkar'),
+                ),
+                const SizedBox(height: 16),
+                _BigAction(
+                  icon: Icons.auto_stories_rounded,
+                  label: l.sectionHadith,
+                  detail: l.openLabel,
+                  onTap: () => context.push('/hadith'),
+                ),
+                const SizedBox(height: 16),
+                const SizedBox(height: 16),
+                _BigAction(
+                  icon: Icons.task_alt_outlined,
+                  label: l.hifzJourney,
+                  detail: journeyLine(context, ref.watch(journeyProvider)),
+                  onTap: () => context.push('/hifz?tab=progress'),
+                ),
+                const SizedBox(height: 16),
+                _BigAction(
+                  icon: tasbihIcon,
+                  label: l.sectionTasbih,
+                  detail: ref.watch(tasbihTodayProvider) > 0
+                      ? l.tasbihTileToday(
+                          digits(ref.watch(tasbihTodayProvider)),
+                        )
+                      : null,
+                  onTap: () => context.push(tasbihLocation),
+                ),
+                const SizedBox(height: 16),
+                _BigAction(
+                  icon: Icons.headphones_outlined,
+                  label: l.sectionListen,
+                  onTap: () => context.push('/mushaf/audio'),
+                ),
+                const SizedBox(height: 16),
+                _BigAction(
+                  icon: Icons.search,
+                  label: l.sectionSearch,
+                  onTap: () => context.go('/search'),
+                ),
+                const SizedBox(height: 16),
+                _BigAction(
+                  icon: Icons.graphic_eq,
+                  label: l.tasmeeTitle,
+                  detail: l.tasmeeDescription,
+                  onTap: () => showTasmeeSetup(context),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BigAction extends StatelessWidget {
+  const _BigAction({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.detail,
+    this.primary = false,
+    this.compass = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final String? detail;
+  final bool primary;
+  final bool compass;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final look = context.look;
+    final fg = primary ? look.onControl : look.ink;
+    final Widget medallion = SizedBox.square(
+      dimension: 60,
+      child: switch (look.style) {
+        InterfaceStyle.layli => CustomPaint(
+          painter: ArchBorder(primary ? fg : look.gold, spring: .5, inset: 4),
+          child: Padding(
+            padding: const EdgeInsets.only(top: 14),
+            child: compass
+                ? _CompassMark(
+                    size: 30,
+                    color: primary ? fg : look.goldText,
+                    gold: look.gold,
+                  )
+                : Icon(icon, size: 30, color: primary ? fg : look.goldText),
+          ),
+        ),
+        _ => CustomPaint(
+          painter: StarPainter(
+            primary ? fg.withValues(alpha: .12) : look.accent,
+            primary ? fg : look.gold,
+          ),
+          child: compass
+              ? _CompassMark(
+                  size: 30,
+                  color: primary ? fg : look.surface,
+                  gold: look.gold,
+                )
+              : Icon(icon, size: 30, color: primary ? fg : look.surface),
+        ),
+      },
+    );
+    return Semantics(
+      button: true,
+      label: detail == null ? label : '$label. $detail',
+      excludeSemantics: true,
+      // The InkWell below is excluded with the rest: the action is here.
+      onTap: onTap,
+      child: Material(
+        color: primary ? look.control : look.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(look.isMakhtuta ? 6 : 20),
+          side: BorderSide(
+            color: primary
+                ? look.control
+                : (look.isHandasi ? look.line : look.gold),
+            width: 2,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 96),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+              child: Row(
+                children: [
+                  medallion,
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          label,
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.w700,
+                            color: fg,
+                          ),
+                        ),
+                        if (detail != null)
+                          Text(
+                            detail!,
+                            style: TextStyle(fontSize: 17, color: fg),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right, size: 30, color: fg),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

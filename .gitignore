@@ -1,0 +1,169 @@
+# ── Local-only material (never commit) ─────────────────────────────
+# Third-party app binaries kept for reference only (not a data source)
+/-src/
+# Secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+**/android/key.properties
+*.p8
+*.p12
+*.mobileprovision
+# Voice recordings and local ASR evaluation notes; never commit or upload.
+/audio-training/
+# Raw downloads and generated data (rebuilt by tools/)
+/tools/.cache/
+/tools/out/
+/data/raw/
+/data/build/
+# Review drafts of the altafsir.com tafsirs (10-33 MB each): rebuilt with
+# `python3 tools/import_altafsir.py all` (docs/review/README.md). Remove a
+# book's line here and commit its file (Git LFS) once review work starts on it.
+/data/review/tafsir_tabari.review.db
+/data/review/tafsir_qurtubi.review.db
+/data/review/tafsir_ibn_kathir.review.db
+/data/review/tafsir_baghawi.review.db
+/data/review/tafsir_saadi.review.db
+/data/review/munasabat_biqai.review.db
+# al-Damghani (5.5 MB): `python3 tools/import_damghani_wujuh.py`. LFS uploads are
+# refused from the cloud session, so it waits here with the others.
+/data/review/wujuh_damghani.review.db
+# The tajweed sample (ن15): `python3 tools/import_tajweed_review.py`.
+/data/review/tajweed_hafs.review.db
+
+# ── Flutter / Dart ─────────────────────────────────────────────────
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+*.g.dart.bak
+.metadata.bak
+
+# ── Android ────────────────────────────────────────────────────────
+**/android/**/gradle-wrapper.jar
+**/android/.gradle
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+**/android/app/debug
+**/android/app/profile
+**/android/app/release
+*.apk
+*.aab
+
+# ── iOS / macOS ────────────────────────────────────────────────────
+**/ios/**/*.mode1v3
+**/ios/**/*.mode2v3
+**/ios/**/*.moved-aside
+**/ios/**/*.pbxuser
+**/ios/**/*.perspectivev3
+**/ios/**/DerivedData/
+**/ios/**/Icon?
+**/ios/**/Pods/
+**/ios/**/.symlinks/
+**/ios/**/profile
+**/ios/**/xcuserdata
+**/ios/.generated/
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/ephemeral
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/flutter_assets/
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+*.ipa
+*.dSYM.zip
+
+# ── IDE / OS ───────────────────────────────────────────────────────
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+
+# ── Python (tools/) ────────────────────────────────────────────────
+__pycache__/
+*.pyc
+.venv/
+
+# Server access: keys and connection notes never enter this public repo
+*.pem
+*.key
+id_*
+*_deploy
+*_deploy.pub
+deploy.local*
+.ssh/
+server*.local*
+
+# Claude Code worktrees and local settings
+/.claude/
+
+# Voice recordings and local ASR evaluation notes; never commit or upload.
+/audio-training/
+
+# Flutter build output regenerated on every build; never tracked.
+**/flutter/ephemeral/
+**/Flutter/ephemeral/
+
+# ── Apps to analyze ────────────────────────────────────────────────────
+/to-analyze
+to-analyze
+/train/
+
+# Xcode per-user state (macOS too)
+**/xcuserdata/
+
+# Reciter photo originals: kept locally, not in the repository
+tools/photos/originals/
+
+# Brand work: superseded renders and third-party audio stay local.
+docs/brand/**/*_v1.mp4
+docs/brand/**/*_v1.jpg
+docs/brand/**/*_silent_*.mp4
+docs/brand/**/*_altibyan_root.mp4
+docs/brand/**/*_plex.png
+docs/brand/**/*.mp3
+docs/brand/**/__pycache__/
+docs/brand/store/video/
+
+# User-reported bug evidence (screenshots, videos)
+issues-found/
+
+# Agent handoff notes (contain server access details; never commit)
+handoff/
+
+/tools/video/ornament_test/chrome-z8r01z/
+
+/tools/video/ornament_test/chrome-*/
+*.arabic-backup-*
+*.cleanup-backup
+*.share-backup
+*.backup2
+*.mojibake-backup-*
+*group-khatma-backup*
+
+/docs/licenses/2026-09-28_dar-alathar_reply_email.pdf
+/docs/licenses/2026-09-28_kfgqpc_license_secondary_doraksa.pdf
+/docs/licenses/2026-09-28_kfgqpc_license_secondary_doraksa.txt
+/docs/licenses/2026-09-28_nuqayah_permission_email.pdf
+/docs/licenses/2026-10-01_quranicaudio_permission.png

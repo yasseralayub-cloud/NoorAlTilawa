@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="adhkar_widget_label">الأذكار والأدعية المفضلة</string>
+    <string name="adhkar_widget_description">أذكارك وأدعيتك المفضلة على شاشة هاتفك</string>
+    <string name="adhkar_widget_empty">أضف أذكارك وأدعيتك المفضلة من التطبيق</string>
+    <string name="adhkar_widget_previous">السابق</string>
+    <string name="adhkar_widget_next">التالي</string>
+
+    <string name="khatma_widget_label">الختمة</string>
+    <string name="khatma_widget_description">ورد اليوم من الختمة</string>
+    <string name="khatma_widget_open">افتح نور التلاوة</string>
+    <string name="actions_widget_label">نور التلاوة</string>
+    <string name="actions_widget_description">متابعة القراءة، الاستماع، البحث، وتسجيل ورد اليوم</string>
+    <string name="actions_continue">تابع</string>
+    <string name="actions_listen">استماع</string>
+    <string name="actions_search">بحث</string>
+    <string name="actions_read">قرأت الورد</string>
+    <string name="actions_done">تم</string>
+    <string name="tile_listen_label">استماع</string>
+    <string name="verse_widget_label">آية اليوم</string>
+    <string name="verse_widget_description">آية من القرآن كل يوم</string>
+    <string name="tasbih_widget_label">المسبحة</string>
+    <string name="tasbih_widget_description">الذكر الذي تعدّه، وزر يعدّ دون فتح التطبيق</string>
+    <string name="tasbih_count">عد</string>
+</resources>

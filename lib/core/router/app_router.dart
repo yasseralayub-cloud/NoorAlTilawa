@@ -1,0 +1,455 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/prayer/presentation/prayer_times_screen.dart';
+import '../../features/prayer/presentation/adhan_settings_screen.dart';
+import '../../features/prayer/presentation/qibla_screen.dart';
+import '../../features/adhkar/presentation/adhkar_screen.dart';
+import '../../features/adhkar/presentation/adhkar_list_screen.dart';
+import '../../features/adhkar/presentation/adhkar_duas_screen.dart';
+import '../../features/adhkar/presentation/adhkar_detail_screen.dart';
+import '../../features/adhkar/presentation/adhkar_favorites_screen.dart';
+import '../../features/hadith/presentation/hadith_screen.dart';
+
+import '../../features/assistant/assistant_screen.dart';
+import '../../features/assistant/help_topics.dart';
+import '../../features/settings/report/report_screen.dart';
+import '../../features/assistant/tajweed_marks_screen.dart';
+import '../../features/hifz/presentation/hifz_map_screen.dart';
+import '../../features/khatma/domain/khatmah.dart' show EntryPoint, enumNamed;
+import '../../features/hifz/presentation/hifz_screen.dart';
+import '../../features/hifz/presentation/progress_tabs.dart'
+    show RecitationSessionScreen;
+import '../../features/audio/audio_downloads_screen.dart';
+import '../../features/home/home_screen.dart';
+import '../../features/search/search_screen.dart';
+import '../../features/khatma/presentation/journal_screen.dart';
+import '../../features/khatma/presentation/khatma_screen.dart';
+import '../../features/khatma/presentation/new_khatma_screen.dart';
+import '../../features/khatma/presentation/reports_screen.dart';
+import '../../features/khatma/presentation/weekly_report_screen.dart';
+import '../../features/mushaf/presentation/about_mushaf_screen.dart';
+import '../../features/mushaf/presentation/downloads_center_screen.dart';
+import '../../features/mushaf/presentation/download_screen.dart';
+import '../../features/mushaf/presentation/fawasil_screen.dart';
+import '../../features/mushaf/presentation/index_screen.dart';
+import '../../features/mushaf/data/tajweed.dart';
+import '../../features/mushaf/presentation/mushaf_screen.dart';
+import '../../features/onboarding/onboarding_edition_screen.dart';
+import '../../features/onboarding/onboarding_frame.dart';
+import '../../features/onboarding/onboarding_language_screen.dart';
+import '../../features/onboarding/onboarding_page_screen.dart';
+import '../../features/onboarding/onboarding_page_turn_screen.dart';
+import '../../features/onboarding/onboarding_reciter_screen.dart';
+import '../../features/onboarding/onboarding_style_screen.dart';
+import '../../features/onboarding/onboarding_tasmee_screen.dart';
+import '../../features/settings/settings_catalog.dart';
+import '../../features/settings/settings_section_screen.dart';
+import '../../features/settings/player_settings_screen.dart';
+import '../../features/splash/splash_screen.dart';
+import '../../features/tafsir/tafsir_screen.dart';
+import '../../features/tasbih/presentation/tasbih_log_screen.dart';
+import '../../features/tasbih/presentation/tasbih_screen.dart';
+import '../../features/reading/continuous_screen.dart';
+import '../../features/reading/one_verse_screen.dart';
+import '../../features/tasmee/domain/tasmee_session_request.dart';
+import '../../features/tasmee/presentation/tasmee_session_screen.dart';
+import '../../features/tasmee/presentation/tasmee_settings_screen.dart';
+import '../../features/tasmee/presentation/tasmee_setup_screen.dart';
+import '../../features/settings/settings_screen.dart';
+import '../../features/settings/storage_screen.dart';
+import '../settings/app_settings.dart';
+import '../ui/look_kit.dart';
+import '../settings/settings_controller.dart';
+import 'cover_observer.dart';
+import 'keyboard_dismiss.dart';
+
+final appRouterReadyProvider = Provider<Completer<void>>(
+  (ref) => Completer<void>(),
+);
+
+void markAppRouterReady(Completer<void> ready) {
+  if (!ready.isCompleted) ready.complete();
+}
+
+int? _int(GoRouterState s, String key) =>
+    int.tryParse(s.uri.queryParameters[key] ?? '');
+
+final appRouterProvider = Provider<GoRouter>(
+  (ref) => GoRouter(
+    initialLocation: '/splash',
+    // A screen left or returned to never keeps the keyboard up.
+    observers: [KeyboardDismissObserver(), coverObserver],
+    // First launch: seven short steps, from the language to the recitation
+    // model. A reader who has been through them never sees them again.
+    redirect: (context, state) {
+      final done = ref.read(settingsProvider).onboardingDone;
+      final at = state.matchedLocation;
+      if (at == '/splash') return null;
+      final inOnboarding = at.startsWith('/onboarding');
+      if (done) return inOnboarding ? '/' : null;
+      // The Download all option is offered on the edition step.
+      // The model source is credited in About > Sources.
+      final allowed = at == '/downloads' || at == '/mushaf/about';
+      if (!inOnboarding && !allowed) {
+        return OnboardingStep.values.first.location;
+      }
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: '/downloads',
+        builder: (context, state) =>
+            const LookTheme(child: DownloadsCenterScreen()),
+      ),
+      GoRoute(
+        path: '/adhkar',
+        builder: (context, state) => const LookTheme(child: AdhkarScreen()),
+        routes: [
+          GoRoute(
+            path: 'category/:id',
+            builder: (context, state) => LookTheme(
+              child: AdhkarListScreen(categoryId: state.pathParameters['id']!),
+            ),
+            routes: [
+              GoRoute(
+                path: 'item/:itemId',
+                builder: (context, state) => LookTheme(
+                  child: AdhkarDetailScreen(
+                    itemId: state.pathParameters['itemId']!,
+                    categoryId: state.pathParameters['id']!,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'duas',
+            builder: (context, state) =>
+                const LookTheme(child: AdhkarDuasScreen()),
+          ),
+          GoRoute(
+            path: 'favorites',
+            builder: (context, state) =>
+                const LookTheme(child: AdhkarFavoritesScreen()),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/hadith',
+        builder: (context, state) => const LookTheme(child: HadithScreen()),
+      ),
+      GoRoute(
+        path: '/splash',
+        builder: (context, state) => const LookTheme(child: SplashScreen()),
+      ),
+      GoRoute(
+        path: '/tasmee',
+        builder: (context, state) =>
+            const LookTheme(child: TasmeeSetupScreen()),
+        routes: [
+          GoRoute(
+            path: 'session',
+            builder: (context, state) {
+              final request = state.extra;
+              return request is TasmeeSessionRequest
+                  ? TasmeeSessionScreen(request: request)
+                  : const TasmeeSetupScreen();
+            },
+          ),
+        ],
+      ),
+      for (final (step, screen) in const [
+        (OnboardingStep.language, OnboardingLanguageScreen()),
+        (OnboardingStep.style, OnboardingStyleScreen()),
+        (OnboardingStep.page, OnboardingPageScreen()),
+        (OnboardingStep.pageTurn, OnboardingPageTurnScreen()),
+        (OnboardingStep.edition, OnboardingEditionScreen()),
+        (OnboardingStep.reciter, OnboardingReciterScreen()),
+        (OnboardingStep.tasmee, OnboardingTasmeeScreen()),
+      ])
+        GoRoute(
+          path: step.location,
+          builder: (context, state) => LookTheme(child: screen),
+        ),
+      GoRoute(
+        path: '/',
+        builder: (context, state) => const HomeScreen(),
+        routes: [
+          GoRoute(
+            path: 'search',
+            builder: (context, state) => const LookTheme(child: SearchScreen()),
+          ),
+          GoRoute(
+            path: 'prayer-times',
+            builder: (context, state) =>
+                const LookTheme(child: PrayerTimesScreen()),
+          ),
+          GoRoute(
+            path: 'qibla',
+            builder: (context, state) => const LookTheme(child: QiblaScreen()),
+          ),
+          GoRoute(
+            path: 'adhan',
+            builder: (context, state) =>
+                const LookTheme(child: AdhanSettingsScreen()),
+          ),
+          GoRoute(
+            path: 'settings',
+            builder: (context, state) => const SettingsScreen(),
+            routes: [
+              // Each tile of the settings grid; `focus=` scrolls to one
+              // setting and lights it (from the settings search).
+              GoRoute(
+                path: 'section/:id',
+                builder: (context, state) => LookTheme(
+                  child: SettingsSectionScreen(
+                    section:
+                        SettingsSection.values
+                            .asNameMap()[state.pathParameters['id']] ??
+                        SettingsSection.appearance,
+                    focus: state.uri.queryParameters['focus'],
+                  ),
+                ),
+              ),
+              // The old appearance screen now lives in the Mushaf tile.
+              GoRoute(
+                path: 'appearance',
+                redirect: (context, state) => '/settings/section/mushaf',
+              ),
+              GoRoute(
+                path: 'report',
+                builder: (context, state) =>
+                    const LookTheme(child: ReportScreen()),
+              ),
+              GoRoute(
+                path: 'storage',
+                builder: (context, state) =>
+                    const LookTheme(child: StorageScreen()),
+              ),
+              
+              GoRoute(
+                path: 'player',
+                builder: (context, state) =>
+                    const LookTheme(child: PlayerSettingsScreen()),
+              ),
+              GoRoute(
+                path: 'tasmee',
+                builder: (context, state) =>
+                    const LookTheme(child: TasmeeSettingsScreen()),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/hifz',
+        builder: (context, state) => LookTheme(
+          child: HifzScreen(
+            tab:
+                HifzTab.values.asNameMap()[state.uri.queryParameters['tab']] ??
+                HifzTab.today,
+          ),
+        ),
+        routes: [
+          GoRoute(
+            path: 'map',
+            builder: (context, state) =>
+                const LookTheme(child: HifzMapScreen()),
+          ),
+          GoRoute(
+            path: 'session/:uuid',
+            builder: (context, state) => LookTheme(
+              child: RecitationSessionScreen(
+                uuid: state.pathParameters['uuid']!,
+              ),
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/khatma',
+        builder: (context, state) => LookTheme(
+          child: KhatmaScreen(
+            selectedPlanId: state.uri.queryParameters['plan'],
+          ),
+        ),
+        routes: [
+          GoRoute(
+            path: 'new',
+            builder: (context, state) =>
+                const LookTheme(child: NewKhatmaScreen()),
+          ),
+          GoRoute(
+            path: 'reports',
+            builder: (context, state) =>
+                const LookTheme(child: ReportsScreen()),
+            routes: [
+              GoRoute(
+                path: 'weekly',
+                builder: (context, state) =>
+                    const LookTheme(child: WeeklyReportScreen()),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'journal',
+            builder: (context, state) =>
+                const LookTheme(child: JournalScreen()),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: tasbihLocation,
+        builder: (context, state) => const LookTheme(child: TasbihScreen()),
+        routes: [
+          GoRoute(
+            path: 'log',
+            builder: (context, state) =>
+                const LookTheme(child: TasbihLogScreen()),
+          ),
+        ],
+      ),
+      // The reader's helpers, one card each; the first is the tajweed
+      // marks (the rules, their colours and places).
+      GoRoute(
+        path: assistantLocation,
+        builder: (context, state) => const LookTheme(child: AssistantScreen()),
+        routes: [
+          GoRoute(
+            path: 'topic',
+            builder: (context, state) => LookTheme(
+              child: HelpTopicScreen(
+                topic:
+                    helpTopicById(state.uri.queryParameters['id'] ?? '') ??
+                    helpTopics.first,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: 'tajweed',
+            builder: (context, state) =>
+                const LookTheme(child: TajweedMarksScreen()),
+            routes: [
+              GoRoute(
+                path: 'rule',
+                builder: (context, state) => LookTheme(
+                  child: TajweedRuleScreen(
+                    rule:
+                        TajweedRule.byKey(
+                          state.uri.queryParameters['rule'] ?? '',
+                        ) ??
+                        TajweedRule.madd6,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/verse',
+        builder: (context, state) => LookTheme(
+          child: OneVerseScreen(
+            surah: _int(state, 's') ?? 1,
+            ayah: _int(state, 'a') ?? 1,
+            entry:
+                enumNamed(
+                  EntryPoint.values,
+                  state.uri.queryParameters['entry'],
+                ) ??
+                EntryPoint.other,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/read',
+        builder: (context, state) => LookTheme(
+          child: ContinuousScreen(
+            key: ValueKey(state.uri.toString()),
+            surah: _int(state, 's') ?? 1,
+            ayah: _int(state, 'a') ?? 1,
+            entry:
+                enumNamed(
+                  EntryPoint.values,
+                  state.uri.queryParameters['entry'],
+                ) ??
+                EntryPoint.other,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/mushaf',
+        builder: (context, state) => MushafScreen(
+          key: ValueKey(state.uri.toString()),
+          initialPage: _int(state, 'page'),
+          selectSurah: _int(state, 's'),
+          selectAyah: _int(state, 'a'),
+          hifzUnit: state.uri.queryParameters['hifz'],
+          hifzFrom: state.uri.queryParameters['from'],
+          hifzTo: state.uri.queryParameters['to'],
+          listen: state.uri.queryParameters['listen'] == '1',
+          memorize: state.uri.queryParameters['memorize'] == '1',
+          // `entry=`: where the reading was opened from (the reading
+          // tracker counts only past the landing page for some).
+          entry:
+              enumNamed(
+                EntryPoint.values,
+                state.uri.queryParameters['entry'],
+              ) ??
+              EntryPoint.other,
+        ),
+        routes: [
+          GoRoute(
+            path: 'download',
+            builder: (context, state) =>
+                const LookTheme(child: DownloadScreen()),
+          ),
+          GoRoute(
+            path: 'index',
+            builder: (context, state) => IndexScreen(
+              tab:
+                  IndexTab.values
+                      .asNameMap()[state.uri.queryParameters['tab']] ??
+                  IndexTab.surahs,
+              surah: _int(state, 's'),
+              juz: _int(state, 'j'),
+              hizb: _int(state, 'h'),
+              page: _int(state, 'p'),
+            ),
+          ),
+          GoRoute(
+            path: 'fawasil',
+            builder: (context, state) =>
+                const LookTheme(child: FawasilScreen()),
+          ),
+          GoRoute(
+            path: 'tafsir',
+            builder: (context, state) => LookTheme(
+              child: TafsirScreen(
+                surah: _int(state, 's') ?? 1,
+                ayah: _int(state, 'a') ?? 1,
+                riwaya: Riwaya.values
+                    .asNameMap()[state.uri.queryParameters['r']],
+                riwayaAyah: _int(state, 'ra'),
+              ),
+            ),
+          ),
+          GoRoute(
+            path: 'audio',
+            builder: (context, state) =>
+                const LookTheme(child: AudioDownloadsScreen()),
+          ),
+          GoRoute(
+            path: 'about',
+            builder: (context, state) =>
+                const LookTheme(child: AboutMushafScreen()),
+          ),
+        ],
+      ),
+    ],
+  ),
+);

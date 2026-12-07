@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "quran",
+      "name": "القرآن الكريم — رواية حفص عن عاصم (الرسم العثماني)",
+      "type": "quran",
+      "notes": "نصوص الآيات مأخوذة من إصدار ara-quranuthmanihaf في مستودع fawazahmed0/quran-api (مبني على نص Tanzil العثماني)، وطُبّق عليه حذف علامة الحزب وتوحيد المسافات حول التنوين المفتوح. يُنصح بمراجعته على مصحف المجمع.",
+      "url": "https://github.com/fawazahmed0/quran-api"
+    },
+    {
+      "id": "bukhari",
+      "name": "الجامع الصحيح (صحيح البخاري)",
+      "type": "hadithCollection",
+      "author": "محمد بن إسماعيل البخاري",
+      "url": "https://sunnah.com/bukhari",
+      "notes": "ترقيم الأحاديث على ترقيم فتح الباري."
+    },
+    {
+      "id": "muslim",
+      "name": "المسند الصحيح المختصر (صحيح مسلم)",
+      "type": "hadithCollection",
+      "author": "مسلم بن الحجاج النيسابوري",
+      "url": "https://sunnah.com/muslim",
+      "notes": "ترقيم الأحاديث على ترقيم محمد فؤاد عبد الباقي كما في حقل arabicnumber من القاعدة المرجعية."
+    },
+    {
+      "id": "abudawud",
+      "name": "سنن أبي داود",
+      "type": "hadithCollection",
+      "author": "أبو داود سليمان بن الأشعث السجستاني",
+      "url": "https://sunnah.com/abudawud"
+    },
+    {
+      "id": "tirmidhi",
+      "name": "جامع الترمذي",
+      "type": "hadithCollection",
+      "author": "محمد بن عيسى الترمذي",
+      "url": "https://sunnah.com/tirmidhi"
+    },
+    {
+      "id": "ibnmajah",
+      "name": "سنن ابن ماجه",
+      "type": "hadithCollection",
+      "author": "محمد بن يزيد ابن ماجه القزويني",
+      "url": "https://sunnah.com/ibnmajah"
+    },
+    {
+      "id": "grading_sahihayn",
+      "name": "التزام الشيخين الصحة في صحيحيهما وتلقي الأمة لهما بالقبول",
+      "type": "hadithGrading",
+      "notes": "يُحكم بالصحة على ما في الصحيحين لالتزام صاحبيهما بالصحة وتلقي الأمة لهما بالقبول، مع استثناء ما انتقده الحفاظ وهو خارج ما أُدرج هنا."
+    },
+    {
+      "id": "grading_albani",
+      "name": "أحكام الألباني على أحاديث السنن",
+      "type": "hadithGrading",
+      "author": "محمد ناصر الدين الألباني",
+      "notes": "الأحكام منقولة من حقل grades في قاعدة hadith-api (sunnah.com) ولم تُطابق على طبعات كتب الألباني مباشرة؛ ولم يُدرج إلا ما حكم عليه الألباني بالصحة أو الحسن ولم يُضعّفه أحد ممن في القاعدة."
+    },
+    {
+      "id": "dataset_hadith_api",
+      "name": "hadith-api (مستودع fawazahmed0)",
+      "type": "externalDatabase",
+      "url": "https://github.com/fawazahmed0/hadith-api",
+      "notes": "قاعدة بيانات مفتوحة استُخدمت للتحقق من رقم كل حديث ومطابقة نصه وأحكامه؛ يُراجع ترخيصها قبل النشر."
+    }
+  ]
+}

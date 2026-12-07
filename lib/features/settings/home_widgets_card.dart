@@ -1,0 +1,180 @@
+// «الودجات» in the settings: the home screen widgets the app offers, a
+// button that places one on the home screen where the system allows it
+// (Android 8 and later), how to add one elsewhere (iOS, macOS), and a
+// button that rewrites their data now.
+import 'package:flutter/foundation.dart';
+
+import '../../core/ui/app_toast.dart';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:home_widget/home_widget.dart';
+import '../adhkar/services/adhkar_widget_sync.dart';
+
+import '../../core/settings/settings_controller.dart';
+import '../../l10n/app_localizations.dart';
+import '../khatma/domain/day.dart';
+import '../khatma/khatma_providers.dart';
+import '../khatma/services/home_widget_sync.dart';
+import '../khatma/services/verse_of_day.dart';
+import '../mushaf/mushaf_providers.dart';
+
+/// Whether the launcher can place a widget when the app asks (Android).
+final _canPinProvider = FutureProvider<bool>((ref) async {
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return false;
+  try {
+    return await HomeWidget.isRequestPinWidgetSupported() ?? false;
+  } catch (_) {
+    return false;
+  }
+});
+
+/// Rewrites every widget's data: the khatma's days and a month of verses.
+Future<void> refreshHomeWidgets(WidgetRef ref) async {
+  try {
+    await ref.read(khatmaServiceProvider).refresh();
+  } catch (_) {}
+  final settings = ref.read(settingsProvider);
+  await ref
+      .read(homeWidgetSyncProvider)
+      .writeVerses(
+        await verseOfDayEntries(
+          ayahById: ref.read(mushafRepositoryProvider).ayahById,
+          surahs: await ref.read(surahsProvider.future),
+          l: lookupAppLocalizations(settings.locale ?? const Locale('ar')),
+          from: Day.today(),
+        ),
+      );
+}
+
+class HomeWidgetsCard extends ConsumerStatefulWidget {
+  const HomeWidgetsCard({super.key});
+
+  @override
+  ConsumerState<HomeWidgetsCard> createState() => _HomeWidgetsCardState();
+}
+
+class _HomeWidgetsCardState extends ConsumerState<HomeWidgetsCard> {
+  bool _busy = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final muted = TextStyle(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+      fontSize: 12,
+    );
+    final canPin = ref.watch(_canPinProvider).value ?? false;
+    final widgets = [
+      (
+        Icons.format_quote_outlined,
+        l.verseOfDayTitle,
+        l.widgetVerseHint,
+        PluginHomeWidgetSync.androidVerseProvider,
+      ),
+      (
+        Icons.event_repeat_outlined,
+        l.khatmaTitle,
+        l.widgetKhatmaHint,
+        PluginHomeWidgetSync.androidProvider,
+      ),
+      (
+        Icons.apps_outlined,
+        l.widgetActionsTitle,
+        l.widgetActionsHint,
+        PluginHomeWidgetSync.androidActionsProvider,
+      ),
+            (
+        Icons.menu_book_rounded,
+        'الأذكار والأدعية المفضلة',
+        'أضف أذكارك وأدعيتك المفضلة لتظهر لك على شاشة هاتفك، وتذكّرك بها في كل وقت',
+        AdhkarWidgetSync.androidProvider,
+      ),
+    ];
+    final howTo = switch (defaultTargetPlatform) {
+      TargetPlatform.iOS => l.widgetHowToIos,
+      TargetPlatform.macOS => l.widgetHowToMac,
+      TargetPlatform.android => canPin ? null : l.widgetHowToAndroid,
+      _ => null,
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (icon, name, hint, android) in widgets)
+          ListTile(
+            contentPadding: const EdgeInsetsDirectional.symmetric(
+              horizontal: 16,
+            ),
+            leading: Icon(icon),
+            title: Text(name),
+            subtitle: Text(hint, style: muted),
+            trailing: canPin
+                ? FilledButton.tonal(
+                    onPressed: () async {
+                      final messenger = ScaffoldMessenger.maybeOf(context);
+final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+                      try {
+                        await HomeWidget.requestPinWidget(
+                          qualifiedAndroidName: android,
+                        );
+                        if (!mounted) return;
+                        messenger?.showSnackBar(
+                          appToast(
+                            content: Text(
+                              isArabic
+                                  ? '\u062a\u0645 \u0625\u0631\u0633\u0627\u0644 \u0637\u0644\u0628 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0648\u062f\u062c\u062a. \u0623\u0643\u0645\u0644 \u0627\u0644\u062a\u0623\u0643\u064a\u062f \u0645\u0646 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629.'
+                                  : 'Widget add request sent. Complete the confirmation on your home screen.',
+                            ),
+                          ),
+                        );
+                      } catch (error) {
+                        if (!mounted) return;
+                        messenger?.showSnackBar(
+                          appToast(
+                            content: Text(
+                              '${isArabic ? '\u062a\u0639\u0630\u0631 \u0625\u0631\u0633\u0627\u0644 \u0637\u0644\u0628 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0648\u062f\u062c\u062a' : 'Could not request widget addition'}: $error',
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                    child: Text(l.widgetAdd),
+                  )
+                : null,
+          ),
+        if (howTo != null)
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 8),
+            child: Text(howTo, style: muted),
+          ),
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 12),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              onPressed: _busy
+                  ? null
+                  : () async {
+                      setState(() => _busy = true);
+                      final messenger = ScaffoldMessenger.maybeOf(context);
+                      await refreshHomeWidgets(ref);
+                      if (!mounted) return;
+                      setState(() => _busy = false);
+                      messenger?.showSnackBar(
+                        appToast(content: Text(l.widgetRefreshed)),
+                      );
+                    },
+              icon: _busy
+                  ? const SizedBox.square(
+                      dimension: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.refresh),
+              label: Text(l.widgetRefresh),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

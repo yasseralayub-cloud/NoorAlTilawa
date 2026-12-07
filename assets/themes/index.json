@@ -1,0 +1,15 @@
+{
+  "default": "simple",
+  "styles": [
+    "zakhrafa",
+    "simple",
+    "seljuk",
+    "umayyad",
+    "timurid",
+    "hijazi",
+    "fatimid",
+    "andalusi",
+    "mamluk",
+    "abbasid"
+  ]
+}
