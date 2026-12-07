@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # نور التلاوة | Noor Al-Tilawah
 
@@ -48,6 +48,5 @@
 
 **نور التلاوة | Noor Al-Tilawah**
 
-تطوير ياسر الأيوب
 
 </div>
