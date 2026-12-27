@@ -1,0 +1,204 @@
+name: Deploy Badr Al-Turki timing only
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: timing-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy-badr:
+    if: github.ref == 'refs/heads/main'
+    name: Build and upload Badr pack only
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download current server manifest
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          curl -fsS \
+            "https://tibyan.ahmedhelal.dev/timing/manifest.json?run=${GITHUB_RUN_ID}" \
+            -o out/manifest-before.json
+
+      - name: Build Badr pack and merge manifest
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import sys
+          import json
+          import gzip
+          import hashlib
+          from pathlib import Path
+
+          sys.path.insert(0, "tools")
+          import timing_files
+
+          slug = "badr-alturki"
+          reciter_id = 18
+          version = 1
+          folder_url = "https://cdn.mp3quran.net/audio/badr-turki/r1/"
+
+          reciter = timing_files.published().get(slug)
+          if reciter is None:
+              raise SystemExit("STOP: Badr is not published in reciters.json.")
+
+          if reciter.get("id") != reciter_id:
+              raise SystemExit("STOP: Badr reciter ID is not 18.")
+          if reciter.get("folder_url") != folder_url:
+              raise SystemExit("STOP: Badr folder URL does not match.")
+          if reciter.get("riwaya", "hafs") != "hafs":
+              raise SystemExit("STOP: unexpected riwaya.")
+
+          old_path = Path("out/manifest-before.json")
+          old = json.loads(old_path.read_text(encoding="utf-8"))
+
+          if old.get("format") != 1 or not isinstance(old.get("reciters"), list):
+              raise SystemExit("STOP: server manifest has an unexpected format.")
+
+          entries = old["reciters"]
+          for entry in entries:
+              if (entry.get("slug") == slug
+                  or entry.get("reciter_id") == reciter_id
+                  or entry.get("file") == f"timing-{slug}-v{version}.json.gz"):
+                  raise SystemExit(
+                      "STOP: Badr slug, ID, or target filename already exists "
+                      "in the server manifest. No upload performed."
+                  )
+
+          data = timing_files.build_pack(slug, version)
+          filename = f"timing-{slug}-v{version}.json.gz"
+          Path("out", filename).write_bytes(data)
+
+          new_entry = {
+              "slug": slug,
+              "reciter_id": reciter_id,
+              "version": version,
+              "file": filename,
+              "bytes": len(data),
+              "sha256": hashlib.sha256(data).hexdigest()
+          }
+
+          merged = {
+              "format": old["format"],
+              "reciters": entries + [new_entry]
+          }
+
+          Path("out/manifest.json").write_text(
+              json.dumps(merged, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+
+          # Save the original entries for post-upload preservation verification.
+          Path("out/manifest-before-entries.json").write_text(
+              json.dumps(entries, ensure_ascii=False, sort_keys=True),
+              encoding="utf-8"
+          )
+
+          print("Built:", filename)
+          print("Bytes:", len(data))
+          print("SHA256:", new_entry["sha256"])
+          print("Previous manifest entries preserved:", len(entries))
+          print("New manifest entries:", len(merged["reciters"]))
+          PY
+
+      - name: Upload Badr pack first, then merged manifest
+        env:
+          KEY: ${{ secrets.TIMING_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.TIMING_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir=$(mktemp -d)
+          trap 'rm -rf "$dir"' EXIT
+
+          printf '%s\n' "$KEY" > "$dir/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$dir/known_hosts"
+
+          ssh="ssh -i $dir/key -o UserKnownHostsFile=$dir/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes -o IdentitiesOnly=yes"
+
+          chmod 644 out/timing-badr-alturki-v1.json.gz out/manifest.json
+
+          rsync -e "$ssh" \
+            out/timing-badr-alturki-v1.json.gz \
+            tibyan-ci@217.76.57.212:./
+
+          rsync -e "$ssh" \
+            out/manifest.json \
+            tibyan-ci@217.76.57.212:./
+
+      - name: Verify Badr pack and preserve existing entries
+        run: |
+          set -euo pipefail
+          sleep 5
+
+          curl -fsS \
+            "https://tibyan.ahmedhelal.dev/timing/manifest.json?verify=${GITHUB_RUN_ID}" \
+            -o out/manifest-served.json
+
+          python3 - <<'PY'
+          import json
+          import gzip
+          import hashlib
+          import urllib.request
+          from pathlib import Path
+
+          base = "https://tibyan.ahmedhelal.dev/timing/"
+
+          served = json.loads(
+              Path("out/manifest-served.json").read_text(encoding="utf-8")
+          )
+          built = json.loads(
+              Path("out/manifest.json").read_text(encoding="utf-8")
+          )
+          previous = json.loads(
+              Path("out/manifest-before-entries.json").read_text(encoding="utf-8")
+          )
+
+          assert served == built, "Server manifest differs from merged manifest."
+
+          served_entries = served["reciters"]
+          for old_entry in previous:
+              assert old_entry in served_entries, (
+                  "An existing reciter entry is missing or changed: "
+                  + str(old_entry.get("slug"))
+              )
+
+          badr = [
+              e for e in served_entries
+              if e.get("slug") == "badr-alturki"
+          ]
+          assert len(badr) == 1, "Badr entry missing or duplicated."
+
+          entry = badr[0]
+          request = urllib.request.Request(
+              base + entry["file"],
+              headers={"User-Agent": "noor-altilawa-timing-deploy"}
+          )
+          with urllib.request.urlopen(request) as response:
+              data = response.read()
+
+          assert len(data) == entry["bytes"], "Badr pack size mismatch."
+          assert hashlib.sha256(data).hexdigest() == entry["sha256"], (
+              "Badr pack SHA256 mismatch."
+          )
+
+          pack = json.loads(gzip.decompress(data).decode("utf-8"))
+          assert pack["slug"] == "badr-alturki"
+          assert pack["reciter_id"] == 18
+          assert pack["version"] == 1
+
+          print("SUCCESS: Badr pack is available and verified.")
+          print("Existing manifest entries preserved:", len(previous))
+          print("Badr pack:", entry["file"])
+          PY

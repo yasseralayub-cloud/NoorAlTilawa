@@ -173,6 +173,8 @@ RECITERS = [
     # 114 surahs, no duplicates (measured 2026-10-14).
     (16, 'إبراهيم الأخضر', 'Ibrahim al-Akhdar', 'murattal',
      'https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/', 1),
+    (18, 'بدر التركي', 'Badr Al-Turki', 'murattal',
+     'https://cdn.mp3quran.net/audio/badr-turki/r1/', None),
 ]
 
 

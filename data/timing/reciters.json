@@ -473,6 +473,27 @@
       },
       "word_timing": null,
       "note": "mp3quran publishes no verse timing for this recitation."
+    },
+    {
+      "slug": "badr-alturki",
+      "id": 18,
+      "name_ar": "بدر التركي",
+      "name_en": "Badr Al-Turki",
+      "riwaya": "hafs",
+      "folder_url": "https://cdn.mp3quran.net/audio/badr-turki/r1/",
+      "licence": "publishable",
+      "publish": true,
+      "verse_timing": {
+        "source": "Tibyan: verse boundaries measured from Badr Al-Turki's audio using CTC/Viterbi alignment.",
+        "licence": "Tibyan (published here under CC BY 4.0)",
+        "attribution": "Tibyan"
+      },
+      "word_timing": {
+        "source": "Tibyan: word alignment measured from Badr Al-Turki's audio using CTC/Viterbi alignment.",
+        "licence": "Tibyan (published here under CC BY 4.0)",
+        "attribution": "Tibyan"
+      },
+      "note": "Audio source: mp3quran.net; timing alignment by Tibyan."
     }
   ]
 }
