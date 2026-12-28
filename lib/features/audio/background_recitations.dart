@@ -60,6 +60,12 @@ class BackgroundRecitations implements DownloadHandler {
 
   static String taskIdFor(int reciter, int surah) => 'rec-$reciter-$surah';
 
+  /// Badr Al-Turki uses GitHub Releases as its only new-download source.
+  List<String> _effectiveUrls(int reciter, int surah, List<String> urls) {
+    if (reciter != 18) return urls;
+    return ['$badrAlturkiReleaseBase${surahFile(surah)}'];
+  }
+
   static ({int reciter, int surah, List<String> urls, int source})? decode(
     Task task,
   ) {
@@ -115,7 +121,7 @@ class BackgroundRecitations implements DownloadHandler {
       _task(
         reciter: reciter.id,
         surah: surah,
-        urls: [for (final u in urls) '$u'],
+        urls: _effectiveUrls(reciter.id, surah, [for (final u in urls) '$u']),
         source: 0,
         displayName: displayName,
       ),
@@ -175,8 +181,8 @@ class BackgroundRecitations implements DownloadHandler {
           _task(
             reciter: d.reciter,
             surah: d.surah,
-            urls: d.urls,
-            source: d.source,
+            urls: _effectiveUrls(d.reciter, d.surah, d.urls),
+            source: 0,
             displayName: r.task.displayName,
           ),
         );
@@ -198,7 +204,7 @@ class BackgroundRecitations implements DownloadHandler {
         _task(
           reciter: d.reciter,
           surah: d.surah,
-          urls: d.urls,
+          urls: _effectiveUrls(d.reciter, d.surah, d.urls),
           source: 0,
           displayName: r.task.displayName,
         ),
@@ -236,7 +242,7 @@ class BackgroundRecitations implements DownloadHandler {
       case TaskStatus.failed || TaskStatus.notFound:
         // The other host serves the same file.
         final d = decode(task);
-        if (d != null && d.source + 1 < d.urls.length) {
+        if (d != null && d.reciter != 18 && d.source + 1 < d.urls.length) {
           await _downloads.enqueue(
             _task(
               reciter: d.reciter,

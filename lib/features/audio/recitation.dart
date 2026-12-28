@@ -105,12 +105,19 @@ String surahUrl(ReciterRow reciter, int surah) =>
     : '${reciter.folderUrl}${surahFile(surah)}';
 
 /// Tibyan's mirror of the recitations, laid out like mp3quran's servers.
+const badrAlturkiReleaseBase =
+    'https://github.com/yasseralayub-cloud/NoorAlTilawa/releases/download/badr-alturki-audio-v1/';
+
 const recitationMirror =
     'https://tibyan.ahmedhelal.dev/mirror/sources/recitations';
 
 /// Where a surah file can be fetched: Tibyan's mirror, then the source
 /// (mp3quran itself); the source first when [sourceFirst].
 List<Uri> surahUrls(ReciterRow reciter, int surah, {bool sourceFirst = false}) {
+  if (reciter.id == 18) {
+    return [Uri.parse('$badrAlturkiReleaseBase${surahFile(surah)}')];
+  }
+
   final source = Uri.parse(surahUrl(reciter, surah));
   final mirror = Uri.parse('$recitationMirror${source.path}');
   return sourceFirst ? [source, mirror] : [mirror, source];
@@ -310,6 +317,7 @@ class AudioHosts extends Notifier<Map<String, AudioHost>> {
   /// Nothing waits for it; a failed or timed-out test is tried again the
   /// next time.
   Future<void> measure(ReciterRow reciter) async {
+    if (reciter.id == 18) return;
     final host = _host(reciter);
     if (state.containsKey(host) || !_measuring.add(host)) return;
     try {
